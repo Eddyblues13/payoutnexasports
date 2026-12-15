@@ -1,3 +1,5 @@
+import { initTradingAndPayoutUI } from './trading-charts';
+
 const sidebar = document.getElementById('app-sidebar');
 const sidebarBackdrop = document.getElementById('sidebar-backdrop');
 const chatWidget = document.getElementById('chat-widget');
@@ -261,3 +263,5 @@ chatWidget?.addEventListener('toggle', () => {
 });
 
 document.querySelectorAll('[data-chat][data-chat-autostart]').forEach((chat) => startChat(chat));
+
+initTradingAndPayoutUI();

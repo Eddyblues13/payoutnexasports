@@ -24,11 +24,11 @@
 @endphp
 
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="color-scheme" content="light dark">
+        <meta name="color-scheme" content="dark">
         <meta name="robots" content="noindex, nofollow">
 
         <title>{{ $title }} · Admin · {{ config('app.name', 'Laravel') }}</title>
@@ -37,22 +37,22 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <body class="min-h-screen bg-[#050709] font-sans text-slate-100 antialiased selection:bg-[#2ee5b5] selection:text-[#041510]">
         {{-- Top bar --}}
-        <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur-lg dark:border-white/10 dark:bg-slate-950/80">
+        <header class="sticky top-0 z-40 border-b border-white/8 bg-[#050709]/85 backdrop-blur-xl">
             <div class="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
                 <div class="flex min-w-0 items-center gap-2">
-                    <button type="button" data-sidebar-toggle aria-controls="app-sidebar" aria-expanded="false" class="-ml-2 rounded-lg p-2 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600 lg:hidden dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white">
+                    <button type="button" data-sidebar-toggle aria-controls="app-sidebar" aria-expanded="false" class="-ml-2 rounded-lg p-2 text-slate-400 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#2ee5b5] lg:hidden">
                         <span class="sr-only">Open navigation</span>
                         <x-icon name="menu" class="size-6" />
                     </button>
                     <x-app-logo :href="route('admin.dashboard')" />
-                    <span class="shrink-0 rounded-md bg-slate-900 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-white uppercase dark:bg-white dark:text-slate-900">Admin</span>
+                    <span class="shrink-0 rounded-md bg-white px-2 py-0.5 text-[11px] font-bold tracking-wide text-[#041510] uppercase">Admin</span>
                 </div>
 
                 <form method="POST" action="{{ route('admin.logout') }}">
                     @csrf
-                    <button type="submit" title="Log out" class="flex rounded-lg p-2.5 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white">
+                    <button type="submit" title="Log out" class="flex rounded-lg p-2.5 text-slate-400 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#2ee5b5]">
                         <span class="sr-only">Log out</span>
                         <x-icon name="logout" />
                     </button>
@@ -61,13 +61,13 @@
         </header>
 
         {{-- Mobile backdrop --}}
-        <div id="sidebar-backdrop" data-sidebar-toggle class="fixed inset-0 z-40 hidden bg-slate-900/40 backdrop-blur-sm data-open:block lg:hidden" aria-hidden="true"></div>
+        <div id="sidebar-backdrop" data-sidebar-toggle class="fixed inset-0 z-40 hidden bg-black/60 backdrop-blur-sm data-open:block lg:hidden" aria-hidden="true"></div>
 
         {{-- Sidebar --}}
-        <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform duration-300 ease-out data-open:translate-x-0 lg:top-16 lg:z-30 lg:w-64 lg:translate-x-0 dark:border-white/10 dark:bg-slate-950">
-            <div class="flex h-16 items-center justify-between border-b border-slate-200 px-4 lg:hidden dark:border-white/10">
+        <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col border-r border-white/8 bg-[#080b10] transition-transform duration-300 ease-out data-open:translate-x-0 lg:top-16 lg:z-30 lg:w-64 lg:translate-x-0">
+            <div class="flex h-16 items-center justify-between border-b border-white/8 px-4 lg:hidden">
                 <x-app-logo :href="route('admin.dashboard')" />
-                <button type="button" data-sidebar-toggle class="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-white/10 dark:hover:text-white">
+                <button type="button" data-sidebar-toggle class="rounded-lg p-2 text-slate-400 transition hover:bg-white/10 hover:text-white">
                     <span class="sr-only">Close navigation</span>
                     <x-icon name="x" />
                 </button>
@@ -76,7 +76,7 @@
             <nav class="flex-1 space-y-6 overflow-y-auto p-4" aria-label="Admin">
                 @foreach ($navigationSections as $sectionLabel => $navigation)
                     <div>
-                        <p class="px-4 pb-2 text-xs font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500">{{ $sectionLabel }}</p>
+                        <p class="px-4 pb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase">{{ $sectionLabel }}</p>
                         <ul class="space-y-1">
                             @foreach ($navigation as $item)
                                 @php
@@ -88,9 +88,9 @@
                                         href="{{ route($item['route']) }}"
                                         @if ($isActive) aria-current="page" @endif
                                         @class([
-                                            'flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-blue-600',
-                                            'bg-blue-600 text-white shadow-md shadow-blue-600/25' => $isActive,
-                                            'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-white' => ! $isActive,
+                                            'flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition focus-visible:outline-2 focus-visible:outline-[#2ee5b5]',
+                                            'bg-[#2ee5b5] font-bold text-[#041510] shadow-lg shadow-[#2ee5b5]/15' => $isActive,
+                                            'font-medium text-slate-400 hover:bg-white/5 hover:text-white' => ! $isActive,
                                         ])
                                     >
                                         <x-icon :name="$item['icon']" />
@@ -98,8 +98,8 @@
                                         @if ($waitingCount > 0)
                                             <span @class([
                                                 'ml-auto rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums',
-                                                'bg-white/20 text-white' => $isActive,
-                                                'bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300' => ! $isActive,
+                                                'bg-[#041510]/15 text-[#041510]' => $isActive,
+                                                'bg-amber-400/15 text-amber-300' => ! $isActive,
                                             ])>{{ $waitingCount }}<span class="sr-only"> waiting</span></span>
                                         @endif
                                     </a>
@@ -109,20 +109,20 @@
                     </div>
                 @endforeach
 
-                <div class="border-t border-slate-200 pt-4 dark:border-white/10">
-                    <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-white">
+                <div class="border-t border-white/8 pt-4">
+                    <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-400 transition hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-[#2ee5b5]">
                         <x-icon name="external-link" />
                         View site
                     </a>
                 </div>
             </nav>
 
-            <div class="border-t border-slate-200 p-4 dark:border-white/10">
-                <a href="{{ route('admin.account.edit') }}" class="flex items-center gap-3 rounded-xl bg-slate-50 p-3 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-blue-600 dark:bg-white/5 dark:hover:bg-white/10">
-                    <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white dark:bg-white dark:text-slate-900">{{ $admin->initials() }}</span>
+            <div class="border-t border-white/8 p-4">
+                <a href="{{ route('admin.account.edit') }}" class="flex items-center gap-3 rounded-xl border border-white/8 bg-white/[0.03] p-3 transition hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-[#2ee5b5]">
+                    <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-[#041510]">{{ $admin->initials() }}</span>
                     <div class="min-w-0">
-                        <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $admin->name }}</p>
-                        <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $admin->email }}</p>
+                        <p class="truncate text-sm font-semibold text-white">{{ $admin->name }}</p>
+                        <p class="truncate text-xs text-slate-400">{{ $admin->email }}</p>
                     </div>
                 </a>
             </div>

@@ -87,7 +87,6 @@
             'orders' => [
                 ['sym' => 'BTCUSDm buy 0.01', 'range' => '49191.33 → 49417.60', 'date' => '2026.12.09'],
                 ['sym' => 'BTCUSDm buy 0.01', 'range' => '49640.46 → 49812.21', 'date' => '2026.12.09'],
-                ['sym' => 'BTCUSDm buy 0.01', 'range' => '49700.85 → 49812.21', 'date' => '2026.12.09'],
                 ['sym' => 'BTCUSDm buy 0.01', 'range' => '50663.06 → 50712.86', 'date' => '2026.12.09'],
                 ['sym' => 'Payout → Cash App', 'range' => 'Cleared in 6 mins', 'date' => '+$2,140.00'],
             ],
@@ -166,8 +165,8 @@
                 <x-app-logo />
 
                 <nav class="hidden items-center gap-7 text-sm font-medium text-slate-400 md:flex" aria-label="Primary">
-                    <a href="#live-trading" class="transition hover:text-white">Live Charts</a>
                     <a href="#payout-engine" class="transition hover:text-white">Payout Engine</a>
+                    <a href="#live-trading" class="transition hover:text-white">Live Charts</a>
                     <a href="#testimonies" class="transition hover:text-white">Receipts</a>
                     <a href="#how-it-works" class="transition hover:text-white">How it works</a>
                 </nav>
@@ -485,148 +484,8 @@
                 </div>
             </section>
 
-            {{-- Live Trading Graphics & Payout Telemetry Section --}}
-            <section id="live-trading" class="scroll-mt-20 py-16 sm:py-24">
-                <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-                    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                        <div>
-                            <p class="text-xs font-semibold tracking-[0.14em] text-[#2ee5b5] uppercase">Live Trading Graphics</p>
-                            <h2 class="mt-3 text-3xl font-extrabold tracking-[-0.03em] text-balance text-white sm:text-5xl">
-                                Real-time charts,<br>
-                                <span class="text-[#2ee5b5]">ready for payout.</span>
-                            </h2>
-                        </div>
-                        <p class="max-w-md text-sm leading-relaxed text-pretty text-slate-400 sm:text-base">
-                            Watch live candlesticks, key profit targets, and active market flow update alongside your instant withdrawal rail estimator.
-                        </p>
-                    </div>
-
-                    <div data-live-chart="terminal" data-chart-variant="full" data-default-asset="XAUUSD" data-default-timeframe="15M" class="obsidian-card mt-10 overflow-hidden rounded-3xl p-4 sm:p-6">
-                        {{-- Terminal Header Bar --}}
-                        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/8 pb-4">
-                            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Select trading instrument">
-                                @foreach ([
-                                    'XAUUSD' => 'XAU/USD',
-                                    'BTCUSD' => 'BTC/USD',
-                                    'EURUSD' => 'EUR/USD',
-                                    'NAS100' => 'NAS100',
-                                    'US30' => 'US30',
-                                ] as $key => $label)
-                                    <button
-                                        type="button"
-                                        data-chart-asset="{{ $key }}"
-                                        aria-pressed="{{ $key === 'XAUUSD' ? 'true' : 'false' }}"
-                                        @if ($key === 'XAUUSD') data-active @endif
-                                        class="rounded-full border border-white/10 bg-[#070a0e] px-3.5 py-1.5 text-xs font-semibold text-slate-400 transition hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5] data-active:border-[#2ee5b5]/40 data-active:bg-[#2ee5b5]/15 data-active:text-[#2ee5b5]"
-                                    >{{ $label }}</button>
-                                @endforeach
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-2">
-                                <div class="flex items-center rounded-full border border-white/10 bg-[#070a0e] p-1" role="group" aria-label="Chart timeframe">
-                                    @foreach (['1M', '5M', '15M', '1H', '4H'] as $tf)
-                                        <button
-                                            type="button"
-                                            data-chart-tf="{{ $tf }}"
-                                            aria-pressed="{{ $tf === '15M' ? 'true' : 'false' }}"
-                                            @if ($tf === '15M') data-active @endif
-                                            class="rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-400 transition hover:text-white focus-visible:outline-2 focus-visible:outline-[#2ee5b5] data-active:bg-[#2ee5b5] data-active:text-[#041510]"
-                                        >{{ $tf }}</button>
-                                    @endforeach
-                                </div>
-
-                                <button type="button" data-chart-live-toggle class="rounded-full border border-white/12 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/30 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5]">
-                                    Pause live
-                                </button>
-                            </div>
-                        </div>
-
-                        {{-- Live Quote Strip --}}
-                        <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
-                            <div class="flex flex-wrap items-baseline gap-3">
-                                <span data-chart-pair class="text-xl font-bold text-white">XAU/USD</span>
-                                <span data-chart-name class="text-xs font-medium text-slate-500">Gold Spot</span>
-                                <span data-chart-price class="font-mono text-2xl font-bold text-white tabular-nums">3,786.40</span>
-                                <span data-chart-change class="rounded-full bg-[#2ee5b5]/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#2ee5b5]">+2.48%</span>
-                            </div>
-                            <p data-chart-ohlc class="font-mono text-xs text-slate-400 tabular-nums">O 3,781.20  H 3,789.40  L 3,779.80  C 3,786.40</p>
-                        </div>
-
-                        {{-- Chart + Payout Side Panel --}}
-                        <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
-                            <figure class="lg:col-span-8">
-                                <div class="overflow-hidden rounded-2xl border border-white/8 bg-[#06090d] p-2">
-                                    <canvas data-chart-canvas class="block h-80 w-full cursor-crosshair sm:h-92" role="img" aria-label="Interactive live trading candlestick chart with take profit and stop loss payout levels"></canvas>
-                                </div>
-                                <figcaption class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                                    <span>Hover or tap chart to inspect candles · EMA(9) blue · TP payout zone mint</span>
-                                    <span class="font-mono text-slate-400">24H Range: <strong data-chart-low class="text-slate-200">3,764.10</strong> – <strong data-chart-high class="text-slate-200">3,798.90</strong></span>
-                                </figcaption>
-                            </figure>
-
-                            <div class="flex flex-col justify-between gap-4 rounded-2xl border border-white/8 bg-[#080b0f] p-4 sm:p-5 lg:col-span-4">
-                                <div>
-                                    <div class="flex items-center justify-between">
-                                        <p class="text-xs font-semibold tracking-wider text-[#2ee5b5] uppercase">Payout Conversion</p>
-                                        <span class="rounded-full bg-[#2ee5b5]/15 px-2 py-0.5 text-[11px] font-semibold text-[#2ee5b5]">0% Fee</span>
-                                    </div>
-
-                                    <div class="mt-3 rounded-xl border border-white/8 bg-[#0c1015] p-3.5">
-                                        <p class="text-xs text-slate-400">Session Gain Ready to Withdraw</p>
-                                        <p data-chart-payout class="mt-1 font-mono text-3xl font-extrabold tracking-tight text-white tabular-nums">+$1,840.00</p>
-                                        <div class="mt-3 flex items-center justify-between border-t border-white/8 pt-2.5 text-xs">
-                                            <span class="text-slate-400">Selected Rail: <strong data-rail-selected-label class="text-white">USDT TRC20</strong></span>
-                                            <span data-rail-eta class="font-mono font-semibold text-[#2ee5b5]">~4 min</span>
-                                        </div>
-                                    </div>
-
-                                    <p class="mt-4 text-xs font-medium text-slate-400">Preview settlement speed</p>
-                                    <div data-rail-selector class="mt-2 grid grid-cols-2 gap-2">
-                                        @foreach ([
-                                            ['label' => 'USDT TRC20', 'eta' => '~4 min', 'active' => true],
-                                            ['label' => 'Cash App', 'eta' => '~6 min', 'active' => false],
-                                            ['label' => 'Zelle', 'eta' => '~9 min', 'active' => false],
-                                            ['label' => 'PayPal', 'eta' => '~12 min', 'active' => false],
-                                        ] as $railOption)
-                                            <button
-                                                type="button"
-                                                data-rail-option="{{ $railOption['label'] }}"
-                                                data-rail-eta="{{ $railOption['eta'] }}"
-                                                aria-pressed="{{ $railOption['active'] ? 'true' : 'false' }}"
-                                                @if ($railOption['active']) data-active @endif
-                                                class="rounded-xl border border-white/10 bg-[#0c1015] px-3 py-2 text-left text-xs font-medium text-slate-300 transition hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-[#2ee5b5] data-active:border-[#2ee5b5]/45 data-active:bg-[#2ee5b5]/10 data-active:text-[#2ee5b5]"
-                                            >
-                                                <span class="block font-semibold">{{ $railOption['label'] }}</span>
-                                                <span class="block font-mono text-[10px] opacity-75">{{ $railOption['eta'] }}</span>
-                                            </button>
-                                        @endforeach
-                                    </div>
-                                </div>
-
-                                <div class="border-t border-white/8 pt-4">
-                                    <p class="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">Latest Cleared Payouts</p>
-                                    <ul class="mt-2.5 space-y-2">
-                                        @foreach ($liveSettlements as $settlement)
-                                            <li class="flex items-center justify-between text-xs">
-                                                <span class="text-slate-300">{{ $settlement['rail'] }} <span class="text-slate-500">· {{ $settlement['pair'] }}</span></span>
-                                                <span class="font-mono font-semibold text-[#2ee5b5]">{{ $settlement['amount'] }}</span>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-
-                                    <a href="{{ $primaryPayoutUrl }}" class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2ee5b5] px-4 py-2.5 text-sm font-bold text-[#041510] shadow-lg shadow-[#2ee5b5]/15 transition hover:bg-[#55f2c8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5]">
-                                        Withdraw Balance
-                                        <x-icon name="arrow-right" class="size-4" />
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             {{-- Payout Engine Bento Grid (matching Screenshots 1 & 2) --}}
-            <section id="payout-engine" class="scroll-mt-20 border-t border-white/8 py-20 sm:py-28">
+            <section id="payout-engine" class="scroll-mt-20 py-20 sm:py-28">
                 <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                     <div class="max-w-3xl">
                         <p class="text-xs font-semibold tracking-[0.14em] text-[#2ee5b5] uppercase">The Payout Engine</p>
@@ -790,6 +649,146 @@
                 </div>
             </section>
 
+            {{-- Live Trading Graphics & Payout Telemetry Section --}}
+            <section id="live-trading" class="scroll-mt-20 border-t border-white/8 py-16 sm:py-24">
+                <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                        <div>
+                            <p class="text-xs font-semibold tracking-[0.14em] text-[#2ee5b5] uppercase">Live Trading Graphics</p>
+                            <h2 class="mt-3 text-3xl font-extrabold tracking-[-0.03em] text-balance text-white sm:text-5xl">
+                                Real-time charts,<br>
+                                <span class="text-[#2ee5b5]">ready for payout.</span>
+                            </h2>
+                        </div>
+                        <p class="max-w-md text-sm leading-relaxed text-pretty text-slate-400 sm:text-base">
+                            Watch live candlesticks, key profit targets, and active market flow update alongside your instant withdrawal rail estimator.
+                        </p>
+                    </div>
+
+                    <div data-live-chart="terminal" data-chart-variant="full" data-default-asset="XAUUSD" data-default-timeframe="15M" class="obsidian-card mt-10 overflow-hidden rounded-3xl p-4 sm:p-6">
+                        {{-- Terminal Header Bar --}}
+                        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/8 pb-4">
+                            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Select trading instrument">
+                                @foreach ([
+                                    'XAUUSD' => 'XAU/USD',
+                                    'BTCUSD' => 'BTC/USD',
+                                    'EURUSD' => 'EUR/USD',
+                                    'NAS100' => 'NAS100',
+                                    'US30' => 'US30',
+                                ] as $key => $label)
+                                    <button
+                                        type="button"
+                                        data-chart-asset="{{ $key }}"
+                                        aria-pressed="{{ $key === 'XAUUSD' ? 'true' : 'false' }}"
+                                        @if ($key === 'XAUUSD') data-active @endif
+                                        class="rounded-full border border-white/10 bg-[#070a0e] px-3.5 py-1.5 text-xs font-semibold text-slate-400 transition hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5] data-active:border-[#2ee5b5]/40 data-active:bg-[#2ee5b5]/15 data-active:text-[#2ee5b5]"
+                                    >{{ $label }}</button>
+                                @endforeach
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <div class="flex items-center rounded-full border border-white/10 bg-[#070a0e] p-1" role="group" aria-label="Chart timeframe">
+                                    @foreach (['1M', '5M', '15M', '1H', '4H'] as $tf)
+                                        <button
+                                            type="button"
+                                            data-chart-tf="{{ $tf }}"
+                                            aria-pressed="{{ $tf === '15M' ? 'true' : 'false' }}"
+                                            @if ($tf === '15M') data-active @endif
+                                            class="rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-400 transition hover:text-white focus-visible:outline-2 focus-visible:outline-[#2ee5b5] data-active:bg-[#2ee5b5] data-active:text-[#041510]"
+                                        >{{ $tf }}</button>
+                                    @endforeach
+                                </div>
+
+                                <button type="button" data-chart-live-toggle class="rounded-full border border-white/12 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/30 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5]">
+                                    Pause live
+                                </button>
+                            </div>
+                        </div>
+
+                        {{-- Live Quote Strip --}}
+                        <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex flex-wrap items-baseline gap-3">
+                                <span data-chart-pair class="text-xl font-bold text-white">XAU/USD</span>
+                                <span data-chart-name class="text-xs font-medium text-slate-500">Gold Spot</span>
+                                <span data-chart-price class="font-mono text-2xl font-bold text-white tabular-nums">3,786.40</span>
+                                <span data-chart-change class="rounded-full bg-[#2ee5b5]/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-[#2ee5b5]">+2.48%</span>
+                            </div>
+                            <p data-chart-ohlc class="font-mono text-xs text-slate-400 tabular-nums">O 3,781.20  H 3,789.40  L 3,779.80  C 3,786.40</p>
+                        </div>
+
+                        {{-- Chart + Payout Side Panel --}}
+                        <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+                            <figure class="lg:col-span-8">
+                                <div class="overflow-hidden rounded-2xl border border-white/8 bg-[#06090d] p-2">
+                                    <canvas data-chart-canvas class="block h-80 w-full cursor-crosshair sm:h-92" role="img" aria-label="Interactive live trading candlestick chart with take profit and stop loss payout levels"></canvas>
+                                </div>
+                                <figcaption class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                                    <span>Hover or tap chart to inspect candles · EMA(9) blue · TP payout zone mint</span>
+                                    <span class="font-mono text-slate-400">24H Range: <strong data-chart-low class="text-slate-200">3,764.10</strong> – <strong data-chart-high class="text-slate-200">3,798.90</strong></span>
+                                </figcaption>
+                            </figure>
+
+                            <div class="flex flex-col justify-between gap-4 rounded-2xl border border-white/8 bg-[#080b0f] p-4 sm:p-5 lg:col-span-4">
+                                <div>
+                                    <div class="flex items-center justify-between">
+                                        <p class="text-xs font-semibold tracking-wider text-[#2ee5b5] uppercase">Payout Conversion</p>
+                                        <span class="rounded-full bg-[#2ee5b5]/15 px-2 py-0.5 text-[11px] font-semibold text-[#2ee5b5]">0% Fee</span>
+                                    </div>
+
+                                    <div class="mt-3 rounded-xl border border-white/8 bg-[#0c1015] p-3.5">
+                                        <p class="text-xs text-slate-400">Session Gain Ready to Withdraw</p>
+                                        <p data-chart-payout class="mt-1 font-mono text-3xl font-extrabold tracking-tight text-white tabular-nums">+$1,840.00</p>
+                                        <div class="mt-3 flex items-center justify-between border-t border-white/8 pt-2.5 text-xs">
+                                            <span class="text-slate-400">Selected Rail: <strong data-rail-selected-label class="text-white">USDT TRC20</strong></span>
+                                            <span data-rail-eta class="font-mono font-semibold text-[#2ee5b5]">~4 min</span>
+                                        </div>
+                                    </div>
+
+                                    <p class="mt-4 text-xs font-medium text-slate-400">Preview settlement speed</p>
+                                    <div data-rail-selector class="mt-2 grid grid-cols-2 gap-2">
+                                        @foreach ([
+                                            ['label' => 'USDT TRC20', 'eta' => '~4 min', 'active' => true],
+                                            ['label' => 'Cash App', 'eta' => '~6 min', 'active' => false],
+                                            ['label' => 'Zelle', 'eta' => '~9 min', 'active' => false],
+                                            ['label' => 'PayPal', 'eta' => '~12 min', 'active' => false],
+                                        ] as $railOption)
+                                            <button
+                                                type="button"
+                                                data-rail-option="{{ $railOption['label'] }}"
+                                                data-rail-eta="{{ $railOption['eta'] }}"
+                                                aria-pressed="{{ $railOption['active'] ? 'true' : 'false' }}"
+                                                @if ($railOption['active']) data-active @endif
+                                                class="rounded-xl border border-white/10 bg-[#0c1015] px-3 py-2 text-left text-xs font-medium text-slate-300 transition hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-[#2ee5b5] data-active:border-[#2ee5b5]/45 data-active:bg-[#2ee5b5]/10 data-active:text-[#2ee5b5]"
+                                            >
+                                                <span class="block font-semibold">{{ $railOption['label'] }}</span>
+                                                <span class="block font-mono text-[10px] opacity-75">{{ $railOption['eta'] }}</span>
+                                            </button>
+                                        @endforeach
+                                    </div>
+                                </div>
+
+                                <div class="border-t border-white/8 pt-4">
+                                    <p class="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">Latest Cleared Payouts</p>
+                                    <ul class="mt-2.5 space-y-2">
+                                        @foreach ($liveSettlements as $settlement)
+                                            <li class="flex items-center justify-between text-xs">
+                                                <span class="text-slate-300">{{ $settlement['rail'] }} <span class="text-slate-500">· {{ $settlement['pair'] }}</span></span>
+                                                <span class="font-mono font-semibold text-[#2ee5b5]">{{ $settlement['amount'] }}</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+
+                                    <a href="{{ $primaryPayoutUrl }}" class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2ee5b5] px-4 py-2.5 text-sm font-bold text-[#041510] shadow-lg shadow-[#2ee5b5]/15 transition hover:bg-[#55f2c8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5]">
+                                        Withdraw Balance
+                                        <x-icon name="arrow-right" class="size-4" />
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {{-- Testimonies & Verified Payout Receipts Carousel (matching Screenshot 3!) --}}
             <section id="testimonies" class="scroll-mt-20 border-t border-white/8 bg-[#06080b] py-20 sm:py-28">
                 <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -902,15 +901,16 @@
                                     <div class="flex flex-1 flex-col justify-between p-5">
                                         <p class="text-sm leading-relaxed text-slate-300">“{{ $card['quote'] }}”</p>
 
-                                        <div class="mt-5 flex items-center justify-between gap-3 border-t border-white/8 pt-4">
-                                            <div class="flex min-w-0 items-center gap-2.5">
-                                                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-white">{{ $card['initials'] }}</span>
-                                                <div class="min-w-0">
-                                                    <p class="truncate text-xs font-semibold text-white">{{ $card['author'] }}</p>
-                                                    <p class="text-[11px] text-slate-500">{{ $card['date'] }}</p>
-                                                </div>
+                                        <div class="mt-5 flex items-center gap-3 border-t border-white/8 pt-4">
+                                            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-white">{{ $card['initials'] }}</span>
+                                            <div class="min-w-0 flex-1">
+                                                <p class="text-xs font-semibold text-white">{{ $card['author'] }}</p>
+                                                <p class="mt-0.5 text-[11px] text-slate-500">
+                                                    {{ $card['date'] }}
+                                                    <span aria-hidden="true"> · </span>
+                                                    <span class="font-mono font-semibold text-[#2ee5b5]">{{ $card['paid'] }}</span>
+                                                </p>
                                             </div>
-                                            <span class="shrink-0 rounded-full border border-[#2ee5b5]/25 bg-[#2ee5b5]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#2ee5b5]">{{ $card['paid'] }}</span>
                                         </div>
                                     </div>
                                 </article>

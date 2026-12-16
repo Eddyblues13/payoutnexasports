@@ -1,10 +1,10 @@
 <details id="chat-widget" class="group fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6">
-    <summary class="relative flex cursor-pointer list-none items-center gap-2 rounded-full bg-[#2ee5b5] p-1.5 text-sm font-bold text-[#041510] shadow-xl shadow-[#2ee5b5]/20 ring-1 ring-white/15 transition hover:bg-[#55f2c8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5] sm:pl-5 [&::-webkit-details-marker]:hidden">
+    <summary class="relative flex cursor-pointer list-none items-center gap-2.5 rounded-full border border-white/15 bg-[#0e141b]/95 p-1.5 text-sm font-semibold text-white shadow-2xl shadow-black/70 backdrop-blur-md transition hover:border-[#2ee5b5]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5] sm:pl-4 [&::-webkit-details-marker]:hidden">
         <span class="hidden sm:inline sm:group-open:hidden">Payout Support</span>
         <span class="hidden sm:group-open:inline">Close</span>
-        <span class="flex size-10 items-center justify-center rounded-full bg-[#041510]/12">
-            <svg class="size-5 group-open:hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-            <x-icon name="x" class="hidden size-5 group-open:block" stroke-width="2.5" />
+        <span class="flex size-9 items-center justify-center rounded-full bg-[#2ee5b5] text-[#041510]">
+            <svg class="size-4.5 group-open:hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <x-icon name="x" class="hidden size-4.5 group-open:block" stroke-width="2.5" />
         </span>
         @if ($unreadSupportRepliesCount > 0)
             <span data-chat-unread class="absolute -top-1 -right-1 flex min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[11px] leading-5 font-semibold text-white tabular-nums ring-2 ring-[#050709] group-open:hidden">{{ $unreadSupportRepliesCount }}<span class="sr-only"> unread {{ Str::plural('reply', $unreadSupportRepliesCount) }}</span></span>

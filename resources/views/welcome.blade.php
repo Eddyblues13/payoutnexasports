@@ -5,12 +5,12 @@
     $primaryPayoutUrl = auth()->check() ? route('withdraw') : $getStartedUrl;
 
     $tickerItems = [
-        ['pair' => 'XAU/USD', 'action' => 'USDT payout sent', 'value' => '+$3,720.00'],
-        ['pair' => 'BTC/USD', 'action' => 'Cash App settled', 'value' => '+$1,850.00'],
-        ['pair' => 'US30', 'action' => 'Zelle payout cleared', 'value' => '+$1,240.00'],
-        ['pair' => 'EUR/USD', 'action' => 'PayPal payout sent', 'value' => '+$940.00'],
-        ['pair' => 'NAS100', 'action' => 'USDT TRC20 paid', 'value' => '+$2,610.00'],
-        ['pair' => 'ETH/USD', 'action' => 'Instant payout hit', 'value' => '+$1,480.00'],
+        ['user' => '@miramichaeltra', 'quote' => "Thank you {$appName} for my fast USDT payout!", 'amount' => '+$1,420.00'],
+        ['user' => 'Brian Sibisi', 'quote' => "Grateful to {$appName}, received my PayPal withdrawal in minutes!", 'amount' => '+$2,350.00'],
+        ['user' => '@iliyaharunatra', 'quote' => "Big thanks {$appName}, Zelle payout landed right on time!", 'amount' => '+$890.00'],
+        ['user' => '@jangjeremiahtr', 'quote' => "Thank you {$appName} — Cash App payout cleared with zero stress!", 'amount' => '+$3,180.00'],
+        ['user' => '@devonklein_fx', 'quote' => "Appreciating {$appName} for zero-fee TRC20 settlements!", 'amount' => '+$4,250.00'],
+        ['user' => 'Sophia Reyes', 'quote' => "Thanks {$appName} team, third payout received smoothly this month!", 'amount' => '+$1,680.00'],
     ];
 
     $doubleChecks = [
@@ -483,20 +483,35 @@
                 </div>
             </section>
 
-            {{-- Live Scrolling Ticker Bar (matching Screenshot 1) --}}
-            <section class="border-y border-white/8 bg-[#080b0f]" aria-label="Live payout ticker" data-ticker-root>
-                <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5 sm:px-6">
-                    <div class="ticker-viewport flex-1">
+            {{-- Moving Payout Testimonies Ticker Bar --}}
+            <section class="border-y border-white/8 bg-[#080b0f]" aria-label="Live member payout testimonies" data-ticker-root>
+                <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
+                    <div class="ticker-viewport min-w-0 flex-1">
                         <div class="ticker-track" data-ticker-track data-running="true">
-                            @foreach (array_merge($tickerItems, $tickerItems) as $item)
-                                <div class="flex shrink-0 items-center gap-2 font-mono text-xs whitespace-nowrap">
-                                    <span class="font-semibold text-slate-200">{{ $item['pair'] }}</span>
-                                    <span class="text-slate-600" aria-hidden="true">·</span>
-                                    <span class="text-slate-400">{{ $item['action'] }}</span>
-                                    <span class="text-slate-600" aria-hidden="true">·</span>
-                                    <span class="font-semibold text-[#2ee5b5]">{{ $item['value'] }}</span>
-                                </div>
-                            @endforeach
+                            <div class="flex shrink-0 items-center gap-10">
+                                @foreach ($tickerItems as $item)
+                                    <div class="flex shrink-0 items-center gap-2 font-mono text-xs whitespace-nowrap">
+                                        <span class="size-1.5 rounded-full bg-[#2ee5b5]" aria-hidden="true"></span>
+                                        <span class="font-semibold text-white">{{ $item['user'] }}</span>
+                                        <span class="text-slate-600" aria-hidden="true">·</span>
+                                        <span class="text-slate-300">“{{ $item['quote'] }}”</span>
+                                        <span class="text-slate-600" aria-hidden="true">·</span>
+                                        <span class="font-semibold text-[#2ee5b5]">{{ $item['amount'] }} received</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                            <div class="flex shrink-0 items-center gap-10" aria-hidden="true">
+                                @foreach ($tickerItems as $item)
+                                    <div class="flex shrink-0 items-center gap-2 font-mono text-xs whitespace-nowrap">
+                                        <span class="size-1.5 rounded-full bg-[#2ee5b5]"></span>
+                                        <span class="font-semibold text-white">{{ $item['user'] }}</span>
+                                        <span class="text-slate-600">·</span>
+                                        <span class="text-slate-300">“{{ $item['quote'] }}”</span>
+                                        <span class="text-slate-600">·</span>
+                                        <span class="font-semibold text-[#2ee5b5]">{{ $item['amount'] }} received</span>
+                                    </div>
+                                @endforeach
+                            </div>
                         </div>
                     </div>
                     <button type="button" data-ticker-toggle aria-label="Pause live payout ticker" class="shrink-0 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-slate-300 transition hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5]">

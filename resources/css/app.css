@@ -107,7 +107,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .ticker-track[data-running='true'] {
-        animation: payout-marquee 38s linear infinite;
+        animation: payout-marquee 52s linear infinite;
     }
 
     .ticker-viewport:hover .ticker-track[data-running='true'],

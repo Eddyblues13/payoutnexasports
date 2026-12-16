@@ -21,6 +21,8 @@ class LandingPageTest extends TestCase
         $response->assertSee('data-live-chart="hero"', false);
         $response->assertSee('data-live-chart="terminal"', false);
         $response->assertSee('Every payout, double-checked');
+        $response->assertSee('Thank you PayoutNexaSports for my fast USDT payout!');
+        $response->assertSee('+$1,420.00 received');
         $response->assertSee("Receipts don't lie.", false);
         $response->assertSee('@miramichaeltra');
         $response->assertSee('Brian Sibisi');

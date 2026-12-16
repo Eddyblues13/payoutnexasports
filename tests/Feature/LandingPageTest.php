@@ -15,6 +15,7 @@ class LandingPageTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertOk();
+        $response->assertSee('PayoutNexaSports');
         $response->assertSee('instant');
         $response->assertSee('payout.');
         $response->assertSee('data-live-chart="hero"', false);

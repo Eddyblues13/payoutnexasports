@@ -13,7 +13,9 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => in_array(env('APP_NAME'), [null, '', 'Laravel', 'ArvoVault'], true)
+        ? 'PayoutNexaSports'
+        : env('APP_NAME'),
 
     /*
     |--------------------------------------------------------------------------

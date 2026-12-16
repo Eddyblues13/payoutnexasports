@@ -22,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
         $middleware->alias([
             'admin' => AuthenticateAdmin::class,
             'admin.guest' => RedirectIfAdminAuthenticated::class,

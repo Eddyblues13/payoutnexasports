@@ -207,6 +207,12 @@ document.addEventListener('click', (event) => {
     if (copyButton) {
         copyToClipboard(copyButton);
     }
+
+    const mobileNavLink = event.target.closest('header details a');
+
+    if (mobileNavLink) {
+        mobileNavLink.closest('details')?.removeAttribute('open');
+    }
 });
 
 document.addEventListener('keydown', (event) => {

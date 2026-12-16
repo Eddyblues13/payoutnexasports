@@ -161,32 +161,53 @@
 
         {{-- Header --}}
         <header class="sticky top-0 z-40 border-b border-white/8 bg-[#050709]/85 backdrop-blur-xl">
-            <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-18 lg:px-8">
+            <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:h-18 lg:px-8">
                 <x-app-logo />
 
-                <nav class="hidden items-center gap-7 text-sm font-medium text-slate-400 md:flex" aria-label="Primary">
-                    <a href="#payout-engine" class="transition hover:text-white">Payout Engine</a>
-                    <a href="#live-trading" class="transition hover:text-white">Live Charts</a>
-                    <a href="#testimonies" class="transition hover:text-white">Receipts</a>
-                    <a href="#how-it-works" class="transition hover:text-white">How it works</a>
+                <nav class="hidden items-center gap-7 text-sm font-medium text-slate-400 lg:flex" aria-label="Primary">
+                    <a href="#payout-engine" class="whitespace-nowrap transition hover:text-white">Payout Engine</a>
+                    <a href="#live-trading" class="whitespace-nowrap transition hover:text-white">Live Charts</a>
+                    <a href="#testimonies" class="whitespace-nowrap transition hover:text-white">Receipts</a>
+                    <a href="#how-it-works" class="whitespace-nowrap transition hover:text-white">How it works</a>
                 </nav>
 
-                <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex shrink-0 items-center gap-2 sm:gap-3">
                     @auth
-                        <a href="{{ route('withdraw') }}" class="hidden rounded-full px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white sm:inline-flex">
+                        <a href="{{ route('withdraw') }}" class="hidden rounded-full px-3.5 py-2 text-sm font-medium whitespace-nowrap text-slate-300 transition hover:bg-white/5 hover:text-white sm:inline-flex">
                             Withdraw
                         </a>
-                        <a href="{{ route('dashboard') }}" class="inline-flex items-center rounded-full bg-[#2ee5b5] px-5 py-2 text-sm font-semibold text-[#041510] shadow-lg shadow-[#2ee5b5]/20 transition hover:bg-[#55f2c8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5]">
+                        <a href="{{ route('dashboard') }}" class="inline-flex items-center rounded-full bg-[#2ee5b5] px-3.5 py-1.5 text-xs font-bold whitespace-nowrap text-[#041510] shadow-lg shadow-[#2ee5b5]/20 transition hover:bg-[#55f2c8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5] sm:px-5 sm:py-2 sm:text-sm">
                             Dashboard
                         </a>
                     @else
-                        <a href="{{ $signInUrl }}" class="inline-flex items-center rounded-full px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5]">
+                        <a href="{{ $signInUrl }}" class="hidden items-center rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5] sm:inline-flex">
                             Sign in
                         </a>
-                        <a href="{{ $getStartedUrl }}" class="inline-flex items-center rounded-full bg-[#2ee5b5] px-5 py-2 text-sm font-semibold text-[#041510] shadow-lg shadow-[#2ee5b5]/20 transition hover:bg-[#55f2c8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5]">
+                        <a href="{{ $getStartedUrl }}" class="inline-flex items-center rounded-full bg-[#2ee5b5] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-[#041510] shadow-lg shadow-[#2ee5b5]/20 transition hover:bg-[#55f2c8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5] sm:px-5 sm:py-2 sm:text-sm">
                             Request Payout
                         </a>
                     @endauth
+
+                    <details class="group relative lg:hidden">
+                        <summary class="flex size-9 cursor-pointer list-none items-center justify-center rounded-full border border-white/12 bg-white/5 text-slate-200 transition hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2ee5b5] [&::-webkit-details-marker]:hidden">
+                            <span class="sr-only">Toggle navigation menu</span>
+                            <x-icon name="menu" class="size-4.5 group-open:hidden" />
+                            <x-icon name="x" class="hidden size-4.5 group-open:block" />
+                        </summary>
+                        <nav aria-label="Mobile" class="absolute right-0 mt-2.5 w-56 rounded-2xl border border-white/12 bg-[#0c1015] p-2 shadow-2xl shadow-black/80">
+                            <ul class="space-y-1 text-sm font-medium text-slate-300">
+                                <li><a href="#payout-engine" class="block rounded-xl px-3.5 py-2.5 transition hover:bg-white/6 hover:text-white">Payout Engine</a></li>
+                                <li><a href="#live-trading" class="block rounded-xl px-3.5 py-2.5 transition hover:bg-white/6 hover:text-white">Live Charts</a></li>
+                                <li><a href="#testimonies" class="block rounded-xl px-3.5 py-2.5 transition hover:bg-white/6 hover:text-white">Receipts</a></li>
+                                <li><a href="#how-it-works" class="block rounded-xl px-3.5 py-2.5 transition hover:bg-white/6 hover:text-white">How it works</a></li>
+                                @auth
+                                    <li class="border-t border-white/8 pt-1 sm:hidden"><a href="{{ route('withdraw') }}" class="block rounded-xl px-3.5 py-2.5 text-[#2ee5b5] transition hover:bg-white/6">Withdraw</a></li>
+                                @else
+                                    <li class="border-t border-white/8 pt-1 sm:hidden"><a href="{{ $signInUrl }}" class="block rounded-xl px-3.5 py-2.5 text-[#2ee5b5] transition hover:bg-white/6">Sign in</a></li>
+                                @endauth
+                            </ul>
+                        </nav>
+                    </details>
                 </div>
             </div>
         </header>
@@ -606,10 +627,10 @@
                                 4H for macro structure, 15M for clean entries, and a real-time payout equity curve tracking withdrawable profits.
                             </p>
 
-                            <div class="mt-6 grid grid-cols-3 gap-3">
+                            <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
                                 @foreach ($miniCharts as $chart)
-                                    <div class="rounded-2xl border {{ $loop->last ? 'border-dashed border-[#2ee5b5]/35 bg-[#07100e]' : 'border-white/8 bg-[#070a0e]' }} p-3">
-                                        <div class="flex items-center justify-between text-[10px]">
+                                    <div class="rounded-2xl border {{ $loop->last ? 'border-dashed border-[#2ee5b5]/35 bg-[#07100e]' : 'border-white/8 bg-[#070a0e]' }} p-3.5 sm:p-3">
+                                        <div class="flex items-center justify-between gap-2 text-xs sm:text-[10px]">
                                             <span class="font-semibold text-slate-300">{{ $chart['title'] }}</span>
                                             <span class="font-mono text-[#2ee5b5]">{{ $chart['delta'] }}</span>
                                         </div>

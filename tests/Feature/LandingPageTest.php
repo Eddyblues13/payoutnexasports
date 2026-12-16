@@ -28,6 +28,7 @@ class LandingPageTest extends TestCase
         $response->assertSee('Brian Sibisi');
         $response->assertSee(route('register'));
         $response->assertSee(route('login'));
+        $response->assertDontSee('id="chat-widget"', false);
     }
 
     public function test_authenticated_user_sees_dashboard_and_withdraw_actions_on_home_page(): void

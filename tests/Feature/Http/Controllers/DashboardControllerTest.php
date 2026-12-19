@@ -41,7 +41,6 @@ class DashboardControllerTest extends TestCase
 
         $response->assertSee(route('deposit'));
         $response->assertSee(route('withdraw'));
-        $response->assertSee('data-live-chart="dashboard"', false);
     }
 
     public function test_dashboard_shows_the_next_booking_that_is_not_cancelled(): void

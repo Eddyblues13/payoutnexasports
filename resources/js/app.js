@@ -1,5 +1,3 @@
-import { initTradingAndPayoutUI } from './trading-charts';
-
 const sidebar = document.getElementById('app-sidebar');
 const sidebarBackdrop = document.getElementById('sidebar-backdrop');
 const chatWidget = document.getElementById('chat-widget');
@@ -207,12 +205,6 @@ document.addEventListener('click', (event) => {
     if (copyButton) {
         copyToClipboard(copyButton);
     }
-
-    const mobileNavLink = event.target.closest('header details a');
-
-    if (mobileNavLink) {
-        mobileNavLink.closest('details')?.removeAttribute('open');
-    }
 });
 
 document.addEventListener('keydown', (event) => {
@@ -269,5 +261,3 @@ chatWidget?.addEventListener('toggle', () => {
 });
 
 document.querySelectorAll('[data-chat][data-chat-autostart]').forEach((chat) => startChat(chat));
-
-initTradingAndPayoutUI();

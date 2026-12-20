@@ -16,6 +16,117 @@
         ['title' => 'Track your balance', 'body' => 'Watch your earnings and transactions update in real time.'],
         ['title' => 'Request a payout', 'body' => 'Choose Cash App, Zelle, PayPal, crypto, or another method and withdraw in a few clicks.'],
     ];
+
+    $appName = config('app.name', 'Laravel');
+
+    $reviewStats = [
+        ['value' => '4.9 / 5', 'label' => 'Average member rating'],
+        ['value' => '12,400+', 'label' => 'Verified payouts sent'],
+        ['value' => '~15 min', 'label' => 'Typical approval window'],
+        ['value' => '99.8%', 'label' => 'On-time payout delivery'],
+    ];
+
+    $reviews = [
+        [
+            'name' => 'Brian Sibisi',
+            'handle' => 'Verified Member',
+            'initials' => 'BS',
+            'avatarClass' => 'from-blue-500 to-indigo-600',
+            'methodKey' => 'paypal',
+            'methodLabel' => 'PayPal',
+            'amount' => '+$2,350.00',
+            'date' => 'Dec 2026',
+            'quote' => "Thank you {$appName}! Requested my withdrawal to PayPal after my balance settled and received the payout confirmation in minutes without a single hiccup.",
+        ],
+        [
+            'name' => 'Mira Michael',
+            'handle' => '@miramichaeltra',
+            'initials' => 'MM',
+            'avatarClass' => 'from-emerald-500 to-teal-600',
+            'methodKey' => 'crypto',
+            'methodLabel' => 'Crypto (USDT)',
+            'amount' => '+$1,420.00',
+            'date' => 'Dec 2026',
+            'quote' => "A friend introduced me to {$appName} and my first payout to USDT (TRC20) landed cleanly. Having live status updates the whole way makes a huge difference.",
+        ],
+        [
+            'name' => 'Sophia Reyes',
+            'handle' => 'Verified Member',
+            'initials' => 'SR',
+            'avatarClass' => 'from-sky-500 to-blue-600',
+            'methodKey' => 'zelle',
+            'methodLabel' => 'Zelle',
+            'amount' => '+$1,680.00',
+            'date' => 'Dec 2026',
+            'quote' => "Big thanks to {$appName} support for double-checking my Zelle details right away. My withdrawal cleared into my bank the same afternoon.",
+        ],
+        [
+            'name' => 'Jeremiah Jang',
+            'handle' => '@jangjeremiahtr',
+            'initials' => 'JJ',
+            'avatarClass' => 'from-indigo-500 to-violet-600',
+            'methodKey' => 'cash_app',
+            'methodLabel' => 'Cash App',
+            'amount' => '+$3,180.00',
+            'date' => 'Dec 2026',
+            'quote' => "Third withdrawal this month via Cash App and every single payout arrived on schedule. Transparent balances and zero guesswork.",
+        ],
+        [
+            'name' => 'Devon Klein',
+            'handle' => '@devonklein_fx',
+            'initials' => 'DK',
+            'avatarClass' => 'from-emerald-500 to-cyan-600',
+            'methodKey' => 'crypto',
+            'methodLabel' => 'Crypto (USDT)',
+            'amount' => '+$4,250.00',
+            'date' => 'Dec 2026',
+            'quote' => "Moving four figures on TRC20 with {$appName} was effortless. The address format check caught an extra character before I even submitted.",
+        ],
+        [
+            'name' => 'Iliya Haruna',
+            'handle' => '@iliyaharunatra',
+            'initials' => 'IH',
+            'avatarClass' => 'from-blue-600 to-sky-500',
+            'methodKey' => 'zelle',
+            'methodLabel' => 'Zelle',
+            'amount' => '+$890.00',
+            'date' => 'Dec 2026',
+            'quote' => "Everything I need is in one wallet view. Watched my credit clear, requested a Zelle payout, and got the confirmation notification shortly after.",
+        ],
+        [
+            'name' => 'Marcus Bennett',
+            'handle' => 'Verified Member',
+            'initials' => 'MB',
+            'avatarClass' => 'from-teal-500 to-emerald-600',
+            'methodKey' => 'cash_app',
+            'methodLabel' => 'Cash App',
+            'amount' => '+$640.00',
+            'date' => 'Nov 2026',
+            'quote' => "Super straightforward payout flow. Entered my \$Cashtag, saw the reserved amount clearly in my wallet, and received my funds fast.",
+        ],
+        [
+            'name' => 'Elena Rostova',
+            'handle' => 'Verified Member',
+            'initials' => 'ER',
+            'avatarClass' => 'from-indigo-500 to-blue-600',
+            'methodKey' => 'paypal',
+            'methodLabel' => 'PayPal',
+            'amount' => '+$1,950.00',
+            'date' => 'Nov 2026',
+            'quote' => "Thank you {$appName} team for keeping payouts stress-free. Live chat answered my question in under two minutes before my PayPal withdrawal cleared.",
+        ],
+        [
+            'name' => 'Nadia Okafor',
+            'handle' => 'Verified Member',
+            'initials' => 'NO',
+            'avatarClass' => 'from-sky-500 to-indigo-600',
+            'methodKey' => 'cash_app',
+            'methodLabel' => 'Cash App',
+            'amount' => '+$1,120.00',
+            'date' => 'Nov 2026',
+            'quote' => "I love how clean the transaction history is—every credit, pending reserve, and completed Cash App payout is accounted for down to the cent.",
+        ],
+    ];
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -44,6 +155,7 @@
 
                 <nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex dark:text-slate-400" aria-label="Primary">
                     <a href="#features" class="transition hover:text-slate-900 dark:hover:text-white">Features</a>
+                    <a href="#reviews" class="transition hover:text-slate-900 dark:hover:text-white">Reviews</a>
                     <a href="#how-it-works" class="transition hover:text-slate-900 dark:hover:text-white">How it works</a>
                 </nav>
 
@@ -248,8 +360,80 @@
                 </div>
             </section>
 
+            {{-- Member Reviews & Payout Testimonies --}}
+            <section id="reviews" class="scroll-mt-20 py-20 sm:py-28">
+                <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                    <div class="mx-auto max-w-2xl text-center">
+                        <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">Member reviews &amp; testimonies</p>
+                        <h2 class="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">Trusted for fast, verified payouts</h2>
+                        <p class="mt-4 text-base leading-relaxed text-pretty text-slate-600 sm:text-lg dark:text-slate-400">See what earners say after withdrawing to Cash App, Zelle, PayPal, and Crypto (USDT).</p>
+                    </div>
+
+                    {{-- Summary metrics --}}
+                    <dl class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+                        @foreach ($reviewStats as $stat)
+                            <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-white/10 dark:bg-slate-900">
+                                <dt class="text-xs font-medium text-slate-500 dark:text-slate-400">{{ $stat['label'] }}</dt>
+                                <dd class="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 tabular-nums sm:text-3xl dark:text-white">{{ $stat['value'] }}</dd>
+                            </div>
+                        @endforeach
+                    </dl>
+
+                    {{-- Filter by payout method --}}
+                    <div class="mt-10 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Filter reviews by payout method">
+                        @foreach ([
+                            'all' => 'All reviews',
+                            'cash_app' => 'Cash App',
+                            'zelle' => 'Zelle',
+                            'paypal' => 'PayPal',
+                            'crypto' => 'Crypto (USDT)',
+                        ] as $key => $label)
+                            <button
+                                type="button"
+                                data-review-filter="{{ $key }}"
+                                aria-pressed="{{ $key === 'all' ? 'true' : 'false' }}"
+                                @if ($key === 'all') data-active @endif
+                                class="cursor-pointer rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 data-active:bg-slate-900 data-active:text-white data-active:ring-slate-900 dark:bg-white/5 dark:text-slate-300 dark:ring-white/10 dark:hover:bg-white/10 dark:hover:text-white dark:data-active:bg-white dark:data-active:text-slate-900 dark:data-active:ring-white"
+                            >{{ $label }}</button>
+                        @endforeach
+                    </div>
+
+                    <p data-review-status class="sr-only" role="status" aria-live="polite"></p>
+
+                    {{-- Review cards --}}
+                    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        @foreach ($reviews as $review)
+                            <article data-review-card data-review-method="{{ $review['methodKey'] }}" class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-900/5 dark:border-white/10 dark:bg-slate-900 dark:hover:border-blue-400/30">
+                                <div class="flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+                                        @for ($star = 0; $star < 5; $star++)
+                                            <svg class="size-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292z"/></svg>
+                                        @endfor
+                                    </div>
+                                    <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 tabular-nums ring-1 ring-emerald-600/20 ring-inset dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20">
+                                        {{ $review['amount'] }} · {{ $review['methodLabel'] }}
+                                    </span>
+                                </div>
+
+                                <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                                    “{{ $review['quote'] }}”
+                                </blockquote>
+
+                                <footer class="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4 dark:border-white/5">
+                                    <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br {{ $review['avatarClass'] }} text-xs font-bold text-white" aria-hidden="true">{{ $review['initials'] }}</span>
+                                    <div class="min-w-0">
+                                        <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $review['name'] }}</p>
+                                        <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $review['handle'] }} · {{ $review['date'] }}</p>
+                                    </div>
+                                </footer>
+                            </article>
+                        @endforeach
+                    </div>
+                </div>
+            </section>
+
             {{-- How it works --}}
-            <section id="how-it-works" class="scroll-mt-20 py-20 sm:py-28">
+            <section id="how-it-works" class="scroll-mt-20 border-t border-slate-200/70 bg-white py-20 sm:py-28 dark:border-white/10 dark:bg-slate-900/40">
                 <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                     <div class="mx-auto max-w-2xl text-center">
                         <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">How it works</p>

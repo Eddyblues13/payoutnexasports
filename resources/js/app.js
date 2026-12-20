@@ -177,6 +177,32 @@ function showPayoutInstructions(payoutMethod) {
     }
 }
 
+function filterReviews(activeButton) {
+    const selectedMethod = activeButton.dataset.reviewFilter;
+    const cards = document.querySelectorAll('[data-review-card]');
+    const status = document.querySelector('[data-review-status]');
+    let visibleCount = 0;
+
+    document.querySelectorAll('[data-review-filter]').forEach((button) => {
+        const isCurrent = button === activeButton;
+        button.setAttribute('aria-pressed', String(isCurrent));
+        button.toggleAttribute('data-active', isCurrent);
+    });
+
+    cards.forEach((card) => {
+        const matches = selectedMethod === 'all' || card.dataset.reviewMethod === selectedMethod;
+        card.classList.toggle('hidden', !matches);
+
+        if (matches) {
+            visibleCount++;
+        }
+    });
+
+    if (status) {
+        status.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'review' : 'reviews'}.`;
+    }
+}
+
 document.addEventListener('click', (event) => {
     if (event.target.closest('[data-sidebar-toggle]')) {
         setSidebarOpen(!sidebar?.hasAttribute('data-open'));
@@ -204,6 +230,14 @@ document.addEventListener('click', (event) => {
 
     if (copyButton) {
         copyToClipboard(copyButton);
+
+        return;
+    }
+
+    const reviewFilter = event.target.closest('[data-review-filter]');
+
+    if (reviewFilter) {
+        filterReviews(reviewFilter);
     }
 });
 

@@ -72,5 +72,7 @@
                 </div>
             </aside>
         </div>
+
+        <x-smartsupp />
     </body>
 </html>

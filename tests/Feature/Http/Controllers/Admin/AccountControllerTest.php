@@ -5,6 +5,8 @@ namespace Tests\Feature\Http\Controllers\Admin;
 use App\Models\Admin;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Symfony\Component\Mailer\Exception\TransportException;
 use Tests\TestCase;
 
 class AccountControllerTest extends TestCase
@@ -97,5 +99,34 @@ class AccountControllerTest extends TestCase
 
         $response->assertSessionHasErrors(['email' => 'The email has already been taken.']);
         $this->assertSame('ada@example.com', $admin->refresh()->email);
+    }
+
+    public function test_admin_can_send_a_test_email(): void
+    {
+        Mail::fake();
+        $admin = Admin::factory()->create(['email' => 'ada@example.com']);
+
+        $response = $this->actingAs($admin, 'admin')->post(route('admin.account.test-mail'), [
+            'recipient_email' => 'verify@example.com',
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHas('status', 'Test email sent to verify@example.com.');
+    }
+
+    public function test_admin_test_email_reports_transport_errors_clearly(): void
+    {
+        Mail::shouldReceive('raw')
+            ->once()
+            ->andThrow(new TransportException('Invalid SMTP credentials'));
+
+        $admin = Admin::factory()->create();
+
+        $response = $this->actingAs($admin, 'admin')->post(route('admin.account.test-mail'), [
+            'recipient_email' => 'verify@example.com',
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHas('error', 'Outgoing mail failed: Invalid SMTP credentials');
     }
 }

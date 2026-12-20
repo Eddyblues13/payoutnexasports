@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateBookingStatusRequest;
 use App\Models\Booking;
 use App\Notifications\BookingStatusUpdated;
+use App\Support\Notifier;
 use Illuminate\Http\RedirectResponse;
 
 class BookingStatusController extends Controller
@@ -35,7 +36,7 @@ class BookingStatusController extends Controller
         }
 
         $booking->refresh();
-        $booking->user->notify(new BookingStatusUpdated($booking));
+        Notifier::send($booking->user, new BookingStatusUpdated($booking));
 
         return back()->with('status', $status === BookingStatus::Confirmed ? 'Booking confirmed.' : 'Booking cancelled.');
     }

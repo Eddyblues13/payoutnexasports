@@ -584,5 +584,7 @@
                 <p>&copy; {{ date('Y') }} {{ config('app.name', 'Laravel') }}. All rights reserved.</p>
             </div>
         </footer>
+
+        <x-smartsupp />
     </body>
 </html>

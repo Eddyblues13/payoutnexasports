@@ -151,5 +151,7 @@
                 {{ $slot }}
             </main>
         </div>
+
+        <x-smartsupp />
     </body>
 </html>

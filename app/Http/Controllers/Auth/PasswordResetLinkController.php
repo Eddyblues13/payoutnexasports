@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\View\View;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class PasswordResetLinkController extends Controller
 {
@@ -30,7 +31,15 @@ class PasswordResetLinkController extends Controller
             'email' => ['required', 'string', 'email'],
         ]);
 
-        Password::sendResetLink($request->only('email'));
+        try {
+            Password::sendResetLink($request->only('email'));
+        } catch (TransportExceptionInterface $exception) {
+            report($exception);
+
+            return back()->withErrors([
+                'email' => 'Unable to send email right now. Please check your mail configuration or try again shortly.',
+            ]);
+        }
 
         return back()->with('status', "If an account uses that email address, we've sent it a link to reset the password.");
     }

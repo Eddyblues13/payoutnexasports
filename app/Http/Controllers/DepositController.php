@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreDepositRequest;
 use App\Models\DepositAccount;
+use App\Notifications\DepositSubmitted;
+use App\Support\Notifier;
 use App\TransactionStatus;
 use App\TransactionType;
 use Illuminate\Http\RedirectResponse;
@@ -32,13 +34,15 @@ class DepositController extends Controller
         $method = $request->payoutMethod();
         $amountInCents = $request->amountInCents();
 
-        $request->user()->transactions()->create([
+        $transaction = $request->user()->transactions()->create([
             'type' => TransactionType::Credit,
             'status' => TransactionStatus::Pending,
             'amount_in_cents' => $amountInCents,
             'method' => $method->label(),
             'reference' => $request->validated('reference'),
         ]);
+
+        Notifier::send($request->user(), new DepositSubmitted($transaction));
 
         $amount = Number::currency($amountInCents / 100);
 

@@ -62,6 +62,7 @@ Route::middleware('admin')->group(function () {
 
     Route::get('account', [AccountController::class, 'edit'])->name('account.edit');
     Route::put('account', [AccountController::class, 'update'])->name('account.update');
+    Route::post('account/test-mail', [AccountController::class, 'sendTestEmail'])->name('account.test-mail');
 
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });

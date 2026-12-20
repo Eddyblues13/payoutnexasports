@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreWithdrawalRequest;
+use App\Notifications\WithdrawalSubmitted;
 use App\PayoutMethod;
+use App\Support\Notifier;
 use App\TransactionStatus;
 use App\TransactionType;
 use Illuminate\Http\RedirectResponse;
@@ -43,14 +45,14 @@ class WithdrawalController extends Controller
         $method = $request->payoutMethod();
         $amountInCents = $request->amountInCents();
 
-        Cache::lock("withdrawals:{$user->id}", 10)->block(5, function () use ($request, $user, $method, $amountInCents): void {
+        $transaction = Cache::lock("withdrawals:{$user->id}", 10)->block(5, function () use ($request, $user, $method, $amountInCents) {
             if ($amountInCents > $user->availableBalanceInCents()) {
                 throw ValidationException::withMessages([
                     'amount' => 'The amount is more than your available balance.',
                 ]);
             }
 
-            $user->transactions()->create([
+            return $user->transactions()->create([
                 'type' => TransactionType::Withdrawal,
                 'status' => TransactionStatus::Pending,
                 'amount_in_cents' => $amountInCents,
@@ -58,6 +60,8 @@ class WithdrawalController extends Controller
                 'destination' => $request->validated('destination'),
             ]);
         });
+
+        Notifier::send($user, new WithdrawalSubmitted($transaction));
 
         $amount = Number::currency($amountInCents / 100);
 

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateTransactionStatusRequest;
 use App\Models\Transaction;
 use App\Notifications\TransactionStatusUpdated;
+use App\Support\Notifier;
 use App\TransactionStatus;
 use Illuminate\Http\RedirectResponse;
 
@@ -31,7 +32,7 @@ class TransactionStatusController extends Controller
         }
 
         $transaction->refresh();
-        $transaction->user->notify(new TransactionStatusUpdated($transaction));
+        Notifier::send($transaction->user, new TransactionStatusUpdated($transaction));
 
         return back()->with('status', $status === TransactionStatus::Completed ? 'Transaction approved.' : 'Transaction declined.');
     }

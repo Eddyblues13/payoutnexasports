@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\FundUserRequest;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Notifications\AccountFunded;
+use App\Support\Notifier;
 use App\TransactionStatus;
 use App\TransactionType;
 use Illuminate\Http\RedirectResponse;
@@ -30,7 +31,7 @@ class UserFundController extends Controller
 
         $user->transactions()->save($transaction);
 
-        $user->notify(new AccountFunded($transaction));
+        Notifier::send($user, new AccountFunded($transaction));
 
         $amount = Number::currency($transaction->amount_in_cents / 100);
 

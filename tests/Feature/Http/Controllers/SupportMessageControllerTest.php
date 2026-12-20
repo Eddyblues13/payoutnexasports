@@ -115,7 +115,7 @@ class SupportMessageControllerTest extends TestCase
         $response->assertDontSee('<script>alert(1)</script>', false);
     }
 
-    public function test_chat_button_shows_how_many_replies_are_unread(): void
+    public function test_dashboard_does_not_render_built_in_chat_widget(): void
     {
         $user = User::factory()->create();
         SupportMessage::factory()->for($user)->fromAdmin()->count(2)->create();
@@ -123,6 +123,7 @@ class SupportMessageControllerTest extends TestCase
 
         $response = $this->actingAs($user)->get(route('dashboard'));
 
-        $response->assertSee('2<span class="sr-only"> unread replies</span>', false);
+        $response->assertDontSee('id="chat-widget"', false);
+        $response->assertDontSee('data-open-chat', false);
     }
 }

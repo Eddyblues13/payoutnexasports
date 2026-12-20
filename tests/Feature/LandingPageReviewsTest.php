@@ -19,5 +19,6 @@ class LandingPageReviewsTest extends TestCase
         $response->assertSee('+$1,420.00');
         $response->assertSee('data-review-filter="cash_app"', false);
         $response->assertSee('data-review-filter="paypal"', false);
+        $response->assertDontSee('id="chat-widget"', false);
     }
 }

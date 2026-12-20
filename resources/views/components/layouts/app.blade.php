@@ -151,7 +151,5 @@
                 {{ $slot }}
             </main>
         </div>
-
-        <x-chat-widget />
     </body>
 </html>

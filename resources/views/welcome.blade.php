@@ -479,7 +479,7 @@
 
         {{-- Footer --}}
         <footer class="border-t border-slate-200/70 dark:border-white/10">
-            <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 pt-8 pb-24 text-sm text-slate-500 sm:flex-row sm:px-6 lg:px-8 dark:text-slate-400">
+            <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6 lg:px-8 dark:text-slate-400">
                 <a href="{{ url('/') }}" class="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-300">
                     <span class="flex size-7 items-center justify-center rounded-lg bg-linear-to-br from-blue-500 to-indigo-600 text-white">
                         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
@@ -489,7 +489,5 @@
                 <p>&copy; {{ date('Y') }} {{ config('app.name', 'Laravel') }}. All rights reserved.</p>
             </div>
         </footer>
-
-        <x-chat-widget />
     </body>
 </html>

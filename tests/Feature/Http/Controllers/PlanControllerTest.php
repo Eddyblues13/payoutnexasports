@@ -39,13 +39,14 @@ class PlanControllerTest extends TestCase
         $response->assertSee('No plans available yet');
     }
 
-    public function test_each_plan_offers_to_ask_support_about_it(): void
+    public function test_each_plan_offers_to_book_a_session(): void
     {
         Plan::factory()->create(['name' => 'Pro']);
 
         $response = $this->actingAs(User::factory()->create())->get(route('plans'));
 
-        $response->assertSee('data-chat-message="Hi! I\'d like to know more about the Pro plan."', false);
+        $response->assertSee(route('bookings'));
+        $response->assertDontSee('data-open-chat', false);
     }
 
     public function test_plan_details_are_escaped(): void

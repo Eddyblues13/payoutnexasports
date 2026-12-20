@@ -16,11 +16,11 @@
                 <x-icon name="circle-plus" class="size-7" />
             </span>
             <p class="mt-5 text-lg font-semibold text-slate-900 dark:text-white">Deposits aren't available yet</p>
-            <p class="mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">Our team hasn't set up deposit methods yet. Message us and we'll help you add funds.</p>
-            <button type="button" data-open-chat data-chat-message="Hi! I'd like to add funds to my balance." class="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-                <x-icon name="chat" class="size-4" />
-                Contact support
-            </button>
+            <p class="mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">Our team hasn't set up deposit methods yet. Book a session and we'll help you add funds.</p>
+            <a href="{{ route('bookings') }}" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+                <x-icon name="calendar" class="size-4" />
+                Book a session
+            </a>
         </div>
     @else
         <div class="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-5">

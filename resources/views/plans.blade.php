@@ -40,10 +40,10 @@
                         @endif
                     </div>
 
-                    <button type="button" data-open-chat data-chat-message="Hi! I'd like to know more about the {{ $plan->name }} plan." class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-                        <x-icon name="chat" class="size-4" />
-                        Ask about this plan
-                    </button>
+                    <a href="{{ route('bookings') }}" class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+                        <x-icon name="calendar" class="size-4" />
+                        Book a session
+                    </a>
                 </article>
             @endforeach
         </div>

@@ -57,10 +57,10 @@
             <x-icon name="wallet" class="size-4" />
             View Wallet
         </a>
-        <button type="button" data-open-chat class="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-white/5 dark:text-slate-200 dark:ring-white/10 dark:hover:bg-white/10">
-            <x-icon name="chat" class="size-4" />
-            Contact Support
-        </button>
+        <a href="{{ route('bookings') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-white/5 dark:text-slate-200 dark:ring-white/10 dark:hover:bg-white/10">
+            <x-icon name="calendar" class="size-4" />
+            Bookings
+        </a>
     </div>
 
     <div class="mt-8 grid grid-cols-1 items-start gap-6 xl:grid-cols-3">

@@ -38,3 +38,40 @@
     background-size: 56px 56px;
     mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 35%, transparent 100%);
 }
+
+@utility balanced-wrap {
+    flex-wrap: wrap;
+    flex-wrap: balance;
+}
+
+/* Moving payout testimonies ticker */
+@keyframes payout-marquee {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.ticker-viewport {
+    overflow: clip;
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.ticker-track {
+    display: flex;
+    inline-size: max-content;
+    gap: 2.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ticker-track[data-running='true'] {
+        animation: payout-marquee 58s linear infinite;
+    }
+
+    .ticker-viewport:hover .ticker-track[data-running='true'],
+    .ticker-viewport:focus-within .ticker-track[data-running='true'] {
+        animation-play-state: paused;
+    }
+}

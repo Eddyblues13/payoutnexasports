@@ -11,12 +11,22 @@ class LandingPageReviewsTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertOk();
+        $response->assertSee('href="#testimonies"', false);
+        $response->assertSee('data-ticker-root', false);
+        $response->assertSee('+$1,420.00 received');
+        $response->assertSee('Member testimonies');
         $response->assertSee('Trusted for fast, verified payouts');
         $response->assertSee('PayoutNexaSports');
         $response->assertSee('Brian Sibisi');
         $response->assertSee('+$2,350.00');
         $response->assertSee('Mira Michael');
         $response->assertSee('+$1,420.00');
+        $response->assertSee('Hannah Lindqvist');
+        $response->assertSee('+$2,790.00');
+        $response->assertSee('Kofi Mensah');
+        $response->assertSee('+$2,840.00');
+        $response->assertSee('Camila Ortiz');
+        $response->assertSee('+$1,540.00');
         $response->assertSee('data-review-filter="cash_app"', false);
         $response->assertSee('data-review-filter="paypal"', false);
         $response->assertDontSee('id="chat-widget"', false);

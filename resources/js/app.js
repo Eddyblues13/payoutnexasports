@@ -199,8 +199,42 @@ function filterReviews(activeButton) {
     });
 
     if (status) {
-        status.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'review' : 'reviews'}.`;
+        status.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'testimony' : 'testimonies'}.`;
     }
+}
+
+function initTickers() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    document.querySelectorAll('[data-ticker-root]').forEach((root) => {
+        const track = root.querySelector('[data-ticker-track]');
+        const toggleButton = root.querySelector('[data-ticker-toggle]');
+
+        if (!track || !toggleButton) {
+            return;
+        }
+
+        let running = !prefersReducedMotion.matches;
+
+        const sync = () => {
+            track.dataset.running = String(running);
+            toggleButton.textContent = running ? 'Pause' : 'Play';
+            toggleButton.setAttribute('aria-pressed', String(!running));
+            toggleButton.setAttribute('aria-label', running ? 'Pause moving payout testimonies' : 'Play moving payout testimonies');
+        };
+
+        toggleButton.addEventListener('click', () => {
+            running = !running;
+            sync();
+        });
+
+        prefersReducedMotion.addEventListener('change', (event) => {
+            running = !event.matches;
+            sync();
+        });
+
+        sync();
+    });
 }
 
 document.addEventListener('click', (event) => {
@@ -295,3 +329,5 @@ chatWidget?.addEventListener('toggle', () => {
 });
 
 document.querySelectorAll('[data-chat][data-chat-autostart]').forEach((chat) => startChat(chat));
+
+initTickers();

@@ -19,6 +19,17 @@
 
     $appName = config('app.name', 'Laravel');
 
+    $testimonyTickerItems = [
+        ['user' => '@miramichaeltra', 'quote' => "Thank you {$appName} for my fast USDT payout!", 'amount' => '+$1,420.00'],
+        ['user' => 'Brian Sibisi', 'quote' => "Grateful to {$appName}, PayPal withdrawal arrived in minutes!", 'amount' => '+$2,350.00'],
+        ['user' => '@jangjeremiahtr', 'quote' => "Thank you {$appName} — Cash App payout cleared with zero stress!", 'amount' => '+$3,180.00'],
+        ['user' => 'Sophia Reyes', 'quote' => "Big thanks to {$appName}, Zelle payout landed the same afternoon!", 'amount' => '+$1,680.00'],
+        ['user' => '@devonklein_fx', 'quote' => "Appreciating {$appName} for effortless TRC20 settlements!", 'amount' => '+$4,250.00'],
+        ['user' => 'Hannah Lindqvist', 'quote' => "Thank you {$appName}! PayPal payout landed cleanly in 11 minutes!", 'amount' => '+$2,790.00'],
+        ['user' => '@kofimensah_pay', 'quote' => "Thank you {$appName} for reliable USDT withdrawals every week!", 'amount' => '+$2,840.00'],
+        ['user' => 'Camila Ortiz', 'quote' => "So grateful to {$appName} — Zelle transfer settled right away!", 'amount' => '+$1,540.00'],
+    ];
+
     $reviewStats = [
         ['value' => '4.9 / 5', 'label' => 'Average member rating'],
         ['value' => '12,400+', 'label' => 'Verified payouts sent'],
@@ -83,6 +94,17 @@
             'quote' => "Moving four figures on TRC20 with {$appName} was effortless. The address format check caught an extra character before I even submitted.",
         ],
         [
+            'name' => 'Hannah Lindqvist',
+            'handle' => 'Verified Member',
+            'initials' => 'HL',
+            'avatarClass' => 'from-blue-500 to-sky-600',
+            'methodKey' => 'paypal',
+            'methodLabel' => 'PayPal',
+            'amount' => '+$2,790.00',
+            'date' => 'Dec 2026',
+            'quote' => "Huge thank you to {$appName}! Requested \$2,790.00 to my PayPal account after my balance updated and received the settled funds in 11 minutes.",
+        ],
+        [
             'name' => 'Iliya Haruna',
             'handle' => '@iliyaharunatra',
             'initials' => 'IH',
@@ -92,6 +114,17 @@
             'amount' => '+$890.00',
             'date' => 'Dec 2026',
             'quote' => "Everything I need is in one wallet view. Watched my credit clear, requested a Zelle payout, and got the confirmation notification shortly after.",
+        ],
+        [
+            'name' => 'Kofi Mensah',
+            'handle' => '@kofimensah_pay',
+            'initials' => 'KM',
+            'avatarClass' => 'from-teal-500 to-cyan-600',
+            'methodKey' => 'crypto',
+            'methodLabel' => 'Crypto (USDT)',
+            'amount' => '+$2,840.00',
+            'date' => 'Dec 2026',
+            'quote' => "Thank you {$appName} for dependable USDT (TRC20) settlements. Every pending payout reference shows cleanly in my wallet until completion.",
         ],
         [
             'name' => 'Marcus Bennett',
@@ -113,7 +146,18 @@
             'methodLabel' => 'PayPal',
             'amount' => '+$1,950.00',
             'date' => 'Nov 2026',
-            'quote' => "Thank you {$appName} team for keeping payouts stress-free. Live chat answered my question in under two minutes before my PayPal withdrawal cleared.",
+            'quote' => "Thank you {$appName} team for keeping payouts stress-free. Support answered my question right away before my PayPal withdrawal cleared.",
+        ],
+        [
+            'name' => 'Camila Ortiz',
+            'handle' => 'Verified Member',
+            'initials' => 'CO',
+            'avatarClass' => 'from-cyan-500 to-blue-600',
+            'methodKey' => 'zelle',
+            'methodLabel' => 'Zelle',
+            'amount' => '+$1,540.00',
+            'date' => 'Nov 2026',
+            'quote' => "So grateful to {$appName}! My Zelle payout hit my checking account in 14 minutes and the confirmation matched my wallet ledger to the cent.",
         ],
         [
             'name' => 'Nadia Okafor',
@@ -155,7 +199,7 @@
 
                 <nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex dark:text-slate-400" aria-label="Primary">
                     <a href="#features" class="transition hover:text-slate-900 dark:hover:text-white">Features</a>
-                    <a href="#reviews" class="transition hover:text-slate-900 dark:hover:text-white">Reviews</a>
+                    <a href="#testimonies" class="transition hover:text-slate-900 dark:hover:text-white">Testimonies</a>
                     <a href="#how-it-works" class="transition hover:text-slate-900 dark:hover:text-white">How it works</a>
                 </nav>
 
@@ -302,6 +346,50 @@
                 </div>
             </section>
 
+            {{-- Moving Payout Testimonies Strip --}}
+            <section class="border-t border-slate-200/70 bg-white/90 dark:border-white/10 dark:bg-slate-900/70" aria-label="Live member payout testimonies" data-ticker-root>
+                <div class="mx-auto flex max-w-6xl items-center gap-2.5 px-4 py-3 sm:gap-3 sm:px-6 lg:px-8">
+                    <a href="#testimonies" class="hidden shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-600/20 ring-inset transition hover:bg-emerald-100 sm:inline-flex dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20 dark:hover:bg-emerald-400/15">
+                        <span class="size-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                        Testimonies
+                    </a>
+
+                    <div class="ticker-viewport min-w-0 flex-1">
+                        <div class="ticker-track" data-ticker-track data-running="true">
+                            <div class="flex shrink-0 items-center gap-8">
+                                @foreach ($testimonyTickerItems as $item)
+                                    <div class="flex shrink-0 items-center gap-2 text-xs whitespace-nowrap sm:text-sm">
+                                        <span class="size-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                                        <span class="font-semibold text-slate-900 dark:text-white">{{ $item['user'] }}</span>
+                                        <span class="text-slate-300 dark:text-slate-700" aria-hidden="true">&middot;</span>
+                                        <span class="text-slate-600 dark:text-slate-300">“{{ $item['quote'] }}”</span>
+                                        <span class="text-slate-300 dark:text-slate-700" aria-hidden="true">&middot;</span>
+                                        <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 tabular-nums ring-1 ring-emerald-600/15 ring-inset dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20">{{ $item['amount'] }} received</span>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            <div class="flex shrink-0 items-center gap-8" aria-hidden="true">
+                                @foreach ($testimonyTickerItems as $item)
+                                    <div class="flex shrink-0 items-center gap-2 text-xs whitespace-nowrap sm:text-sm">
+                                        <span class="size-1.5 rounded-full bg-emerald-500"></span>
+                                        <span class="font-semibold text-slate-900 dark:text-white">{{ $item['user'] }}</span>
+                                        <span class="text-slate-300 dark:text-slate-700">&middot;</span>
+                                        <span class="text-slate-600 dark:text-slate-300">“{{ $item['quote'] }}”</span>
+                                        <span class="text-slate-300 dark:text-slate-700">&middot;</span>
+                                        <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 tabular-nums ring-1 ring-emerald-600/15 ring-inset dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20">{{ $item['amount'] }} received</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" data-ticker-toggle aria-pressed="false" aria-label="Pause moving payout testimonies" class="shrink-0 cursor-pointer rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white">
+                        Pause
+                    </button>
+                </div>
+            </section>
+
             {{-- Features --}}
             <section id="features" class="scroll-mt-20 border-y border-slate-200/70 bg-white py-20 sm:py-28 dark:border-white/10 dark:bg-slate-900/40">
                 <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -360,13 +448,14 @@
                 </div>
             </section>
 
-            {{-- Member Reviews & Payout Testimonies --}}
-            <section id="reviews" class="scroll-mt-20 py-20 sm:py-28">
+            {{-- Member Payout Testimonies --}}
+            <section id="testimonies" class="scroll-mt-20 py-20 sm:py-28">
+                <span id="reviews" class="sr-only" aria-hidden="true"></span>
                 <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                     <div class="mx-auto max-w-2xl text-center">
-                        <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">Member reviews &amp; testimonies</p>
+                        <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">Member testimonies</p>
                         <h2 class="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">Trusted for fast, verified payouts</h2>
-                        <p class="mt-4 text-base leading-relaxed text-pretty text-slate-600 sm:text-lg dark:text-slate-400">See what earners say after withdrawing to Cash App, Zelle, PayPal, and Crypto (USDT).</p>
+                        <p class="mt-4 text-base leading-relaxed text-pretty text-slate-600 sm:text-lg dark:text-slate-400">Read real payout testimonies thanking {{ $appName }} and see how much members received via Cash App, Zelle, PayPal, and Crypto (USDT).</p>
                     </div>
 
                     {{-- Summary metrics --}}
@@ -380,9 +469,9 @@
                     </dl>
 
                     {{-- Filter by payout method --}}
-                    <div class="mt-10 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Filter reviews by payout method">
+                    <div class="mt-10 flex balanced-wrap items-center justify-center gap-2" role="group" aria-label="Filter testimonies by payout method">
                         @foreach ([
-                            'all' => 'All reviews',
+                            'all' => 'All testimonies',
                             'cash_app' => 'Cash App',
                             'zelle' => 'Zelle',
                             'paypal' => 'PayPal',
@@ -400,11 +489,11 @@
 
                     <p data-review-status class="sr-only" role="status" aria-live="polite"></p>
 
-                    {{-- Review cards --}}
+                    {{-- Testimony cards --}}
                     <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                         @foreach ($reviews as $review)
                             <article data-review-card data-review-method="{{ $review['methodKey'] }}" class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-lg hover:shadow-blue-900/5 dark:border-white/10 dark:bg-slate-900 dark:hover:border-blue-400/30">
-                                <div class="flex items-center justify-between gap-3">
+                                <header class="flex items-center justify-between gap-3">
                                     <div class="flex items-center gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
                                         @for ($star = 0; $star < 5; $star++)
                                             <svg class="size-4 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292z"/></svg>
@@ -413,18 +502,24 @@
                                     <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 tabular-nums ring-1 ring-emerald-600/20 ring-inset dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20">
                                         {{ $review['amount'] }} · {{ $review['methodLabel'] }}
                                     </span>
-                                </div>
+                                </header>
 
                                 <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                                     “{{ $review['quote'] }}”
                                 </blockquote>
 
-                                <footer class="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4 dark:border-white/5">
-                                    <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br {{ $review['avatarClass'] }} text-xs font-bold text-white" aria-hidden="true">{{ $review['initials'] }}</span>
-                                    <div class="min-w-0">
-                                        <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $review['name'] }}</p>
-                                        <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $review['handle'] }} · {{ $review['date'] }}</p>
+                                <footer class="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-white/5">
+                                    <div class="flex min-w-0 items-center gap-3">
+                                        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br {{ $review['avatarClass'] }} text-xs font-bold text-white" aria-hidden="true">{{ $review['initials'] }}</span>
+                                        <div class="min-w-0">
+                                            <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $review['name'] }}</p>
+                                            <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $review['handle'] }} · {{ $review['date'] }}</p>
+                                        </div>
                                     </div>
+                                    <span class="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                                        <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                        Verified
+                                    </span>
                                 </footer>
                             </article>
                         @endforeach

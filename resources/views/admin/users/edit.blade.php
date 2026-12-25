@@ -1,3 +1,5 @@
+@use('App\Models\User')
+
 <x-layouts.admin :title="'Edit '.$user->name">
     <a href="{{ route('admin.users.show', $user) }}" class="inline-flex max-w-full items-center gap-1.5 rounded-lg text-sm font-medium text-slate-500 transition hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-slate-400 dark:hover:text-white">
         <x-icon name="arrow-left" class="size-4" />
@@ -31,6 +33,25 @@
                 <x-input-field label="New password" name="password" type="password" autocomplete="new-password" hint="Use at least 8 characters." />
 
                 <x-input-field label="Confirm new password" name="password_confirmation" type="password" autocomplete="new-password" />
+            </div>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-slate-900" aria-labelledby="withdrawal-codes-heading">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                    <h2 id="withdrawal-codes-heading" class="text-base font-semibold text-slate-900 dark:text-white">Withdrawal verification codes</h2>
+                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">The member must enter all three codes before submitting any withdrawal.</p>
+                </div>
+
+                <button type="button" data-generate-withdrawal-codes class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15">
+                    Generate codes
+                </button>
+            </div>
+
+            <div class="mt-5 grid gap-5 sm:grid-cols-3">
+                @foreach (User::WITHDRAWAL_CODES as $field => $label)
+                    <x-input-field :label="$label" :name="$field" :value="$user->{$field}" :placeholder="'Set '.$label" autocomplete="off" maxlength="100" />
+                @endforeach
             </div>
         </section>
 

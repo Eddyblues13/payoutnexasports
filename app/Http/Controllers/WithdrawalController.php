@@ -26,6 +26,7 @@ class WithdrawalController extends Controller
 
         return view('withdraw', [
             'availableBalanceInCents' => $user->availableBalanceInCents(),
+            'hasWithdrawalCodes' => $user->hasWithdrawalCodes(),
             'payoutMethods' => PayoutMethod::cases(),
             'withdrawals' => $user->transactions()->withdrawals()->latest()->latest('id')->limit(10)->get(),
         ]);

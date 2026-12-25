@@ -27,10 +27,26 @@ class UpdateUserRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $rules = [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($this->route('user'))],
             'password' => ['nullable', 'string', 'confirmed', Password::defaults()],
         ];
+
+        foreach (array_keys(User::WITHDRAWAL_CODES) as $field) {
+            $rules[$field] = ['nullable', 'string', 'max:100'];
+        }
+
+        return $rules;
+    }
+
+    /**
+     * Get human-readable labels for the withdrawal code attributes.
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return User::WITHDRAWAL_CODES;
     }
 }

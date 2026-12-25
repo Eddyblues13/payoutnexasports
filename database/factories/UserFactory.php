@@ -52,4 +52,19 @@ class UserFactory extends Factory
             'suspended_at' => now(),
         ]);
     }
+
+    /**
+     * Assign the three withdrawal verification codes on the user.
+     */
+    public function withWithdrawalCodes(
+        string $vatCode = 'VAT-1001',
+        string $bvtCode = 'BVT-2002',
+        string $botCode = 'BOT-3003',
+    ): static {
+        return $this->state(fn (array $attributes) => [
+            'vat_code' => $vatCode,
+            'bvt_code' => $bvtCode,
+            'bot_code' => $botCode,
+        ]);
+    }
 }

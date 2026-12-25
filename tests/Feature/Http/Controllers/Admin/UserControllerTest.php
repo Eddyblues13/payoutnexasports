@@ -275,4 +275,83 @@ class UserControllerTest extends TestCase
         $response->assertSessionHasErrors(['password' => 'The password field must be at least 8 characters.']);
         $this->assertTrue(Hash::check('password', $user->refresh()->password));
     }
+
+    public function test_admin_can_set_and_clear_withdrawal_codes_from_user_overview(): void
+    {
+        $user = User::factory()->create();
+        $admin = Admin::factory()->create();
+
+        $this->actingAs($admin, 'admin')->get(route('admin.users.show', $user))->assertSee('Not set');
+
+        $response = $this->actingAs($admin, 'admin')->put(route('admin.users.withdrawal-codes.update', $user), [
+            'vat_code' => 'VAT-9012',
+            'bvt_code' => 'BVT-3456',
+            'bot_code' => 'BOT-7890',
+        ]);
+
+        $response->assertRedirect(route('admin.users.show', $user));
+        $response->assertSessionHas('status', 'Withdrawal codes updated.');
+
+        $user->refresh();
+        $this->assertSame('VAT-9012', $user->vat_code);
+        $this->assertSame('BVT-3456', $user->bvt_code);
+        $this->assertSame('BOT-7890', $user->bot_code);
+        $this->assertTrue($user->hasWithdrawalCodes());
+
+        $this->actingAs($admin, 'admin')->get(route('admin.users.show', $user))->assertSee('Configured');
+
+        $this->actingAs($admin, 'admin')->put(route('admin.users.withdrawal-codes.update', $user), [
+            'vat_code' => '',
+            'bvt_code' => '',
+            'bot_code' => '',
+        ])->assertRedirect(route('admin.users.show', $user));
+
+        $this->assertFalse($user->refresh()->hasWithdrawalCodes());
+    }
+
+    public function test_admin_can_update_withdrawal_codes_from_edit_user_form(): void
+    {
+        $user = User::factory()->create(['name' => 'Jane Doe', 'email' => 'jane@example.com']);
+        $admin = Admin::factory()->create();
+
+        $response = $this->actingAs($admin, 'admin')->put(route('admin.users.update', $user), [
+            'name' => 'Jane Doe',
+            'email' => 'jane@example.com',
+            'vat_code' => 'VAT-4444',
+            'bvt_code' => 'BVT-5555',
+            'bot_code' => 'BOT-6666',
+        ]);
+
+        $response->assertRedirect(route('admin.users.show', $user));
+        $user->refresh();
+        $this->assertSame('VAT-4444', $user->vat_code);
+        $this->assertSame('BVT-5555', $user->bvt_code);
+        $this->assertSame('BOT-6666', $user->bot_code);
+    }
+
+    public function test_regular_users_cannot_set_admin_withdrawal_codes_or_mass_assign_them(): void
+    {
+        $user = User::factory()->withWithdrawalCodes('VAT-1111', 'BVT-2222', 'BOT-3333')->create();
+
+        $this->actingAs($user)
+            ->put(route('admin.users.withdrawal-codes.update', $user), [
+                'vat_code' => 'HACK-1',
+                'bvt_code' => 'HACK-2',
+                'bot_code' => 'HACK-3',
+            ])
+            ->assertRedirect(route('admin.login'));
+
+        $this->actingAs($user)->put(route('profile.update'), [
+            'name' => $user->name,
+            'email' => $user->email,
+            'vat_code' => 'HACK-1',
+            'bvt_code' => 'HACK-2',
+            'bot_code' => 'HACK-3',
+        ])->assertRedirect(route('settings'));
+
+        $user->refresh();
+        $this->assertSame('VAT-1111', $user->vat_code);
+        $this->assertSame('BVT-2222', $user->bvt_code);
+        $this->assertSame('BOT-3333', $user->bot_code);
+    }
 }

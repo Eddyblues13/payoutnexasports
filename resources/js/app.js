@@ -203,6 +203,31 @@ function filterReviews(activeButton) {
     }
 }
 
+function generateWithdrawalCodes(button) {
+    const form = button.closest('form');
+
+    if (!form) {
+        return;
+    }
+
+    const prefixes = {
+        vat_code: 'VAT',
+        bvt_code: 'BVT',
+        bot_code: 'BOT',
+    };
+
+    const random = new Uint32Array(3);
+    window.crypto.getRandomValues(random);
+
+    Object.entries(prefixes).forEach(([field, prefix], index) => {
+        const input = form.querySelector(`input[name="${field}"]`);
+
+        if (input) {
+            input.value = `${prefix}-${100000 + (random[index] % 900000)}`;
+        }
+    });
+}
+
 function initTickers() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -272,6 +297,14 @@ document.addEventListener('click', (event) => {
 
     if (reviewFilter) {
         filterReviews(reviewFilter);
+
+        return;
+    }
+
+    const generateCodesButton = event.target.closest('[data-generate-withdrawal-codes]');
+
+    if (generateCodesButton) {
+        generateWithdrawalCodes(generateCodesButton);
     }
 });
 

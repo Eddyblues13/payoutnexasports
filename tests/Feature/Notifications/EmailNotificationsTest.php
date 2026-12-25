@@ -64,13 +64,16 @@ class EmailNotificationsTest extends TestCase
     public function test_submitting_withdrawal_sends_confirmation_email(): void
     {
         Notification::fake();
-        $user = User::factory()->create();
+        $user = User::factory()->withWithdrawalCodes()->create();
         Transaction::factory()->for($user)->create(['amount_in_cents' => 20_000]);
 
         $this->actingAs($user)->post(route('withdraw.store'), [
             'method' => 'paypal',
             'destination' => 'jane@example.com',
             'amount' => '50.00',
+            'vat_code' => 'VAT-1001',
+            'bvt_code' => 'BVT-2002',
+            'bot_code' => 'BOT-3003',
         ])->assertRedirect(route('withdraw'));
 
         Notification::assertSentTo(

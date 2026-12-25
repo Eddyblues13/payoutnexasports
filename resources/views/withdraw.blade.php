@@ -1,4 +1,5 @@
 @use('App\Http\Requests\StoreWithdrawalRequest')
+@use('App\Models\User')
 @use('App\PayoutMethod')
 @use('Illuminate\Support\Number')
 
@@ -33,6 +34,10 @@
                 <p class="mt-2 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-400/10 dark:text-amber-200">You need at least {{ Number::currency(StoreWithdrawalRequest::MIN_AMOUNT) }} available to request a withdrawal.</p>
             @endunless
 
+            @unless ($hasWithdrawalCodes)
+                <p class="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">Your VAT, BVT, and BOT withdrawal codes haven't been assigned yet. Contact support via live chat to obtain your verification codes before requesting a payout.</p>
+            @endunless
+
             <form method="POST" action="{{ route('withdraw.store') }}" data-confirm="Request this withdrawal? The amount will be reserved until our team reviews it." class="mt-5 space-y-5">
                 @csrf
 
@@ -63,6 +68,17 @@
                 <x-input-field label="Send to" name="destination" :placeholder="$selectedMethod->destinationPlaceholder()" :hint="$selectedMethod->destinationInstructions()" autocomplete="off" maxlength="255" required />
 
                 <x-input-field label="Amount (USD)" name="amount" type="number" inputmode="decimal" step="0.01" :min="StoreWithdrawalRequest::MIN_AMOUNT" :max="number_format($availableBalanceInCents / 100, 2, '.', '')" placeholder="0.00" required />
+
+                <fieldset class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-white/10 dark:bg-white/[0.03]">
+                    <legend class="px-1 text-sm font-semibold text-slate-900 dark:text-white">Withdrawal verification codes</legend>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Enter the VAT, BVT, and BOT codes assigned to your account.</p>
+
+                    <div class="mt-4 space-y-4">
+                        @foreach (User::WITHDRAWAL_CODES as $field => $label)
+                            <x-input-field :label="$label" :name="$field" :placeholder="'Enter '.$label" autocomplete="off" maxlength="100" required />
+                        @endforeach
+                    </div>
+                </fieldset>
 
                 <button type="submit" @disabled(! $canWithdraw) class="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50">
                     <x-icon name="withdraw" class="size-4" />

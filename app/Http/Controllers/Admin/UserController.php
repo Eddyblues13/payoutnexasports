@@ -72,6 +72,12 @@ class UserController extends Controller
             $user->password = $request->validated('password');
         }
 
+        foreach (array_keys(User::WITHDRAWAL_CODES) as $codeField) {
+            if ($request->exists($codeField)) {
+                $user->{$codeField} = $request->validated($codeField);
+            }
+        }
+
         $user->save();
 
         return redirect()->route('admin.users.show', $user)->with('status', 'User details updated.');

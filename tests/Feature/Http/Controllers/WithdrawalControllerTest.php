@@ -51,13 +51,16 @@ class WithdrawalControllerTest extends TestCase
 
     public function test_valid_request_creates_a_pending_withdrawal_that_reserves_the_funds(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->withWithdrawalCodes()->create();
         Transaction::factory()->for($user)->create(['amount_in_cents' => 10_000]);
 
         $response = $this->actingAs($user)->post(route('withdraw.store'), [
             'method' => 'paypal',
             'destination' => 'jane@example.com',
             'amount' => '40.50',
+            'vat_code' => 'VAT-1001',
+            'bvt_code' => 'BVT-2002',
+            'bot_code' => 'BOT-3003',
         ]);
 
         $response->assertRedirect(route('withdraw'));
@@ -91,13 +94,16 @@ class WithdrawalControllerTest extends TestCase
     #[DataProvider('payoutMethods')]
     public function test_each_payout_method_is_stored_with_its_label(string $method, string $destination, string $expectedLabel): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->withWithdrawalCodes()->create();
         Transaction::factory()->for($user)->create(['amount_in_cents' => 10_000]);
 
         $this->actingAs($user)->post(route('withdraw.store'), [
             'method' => $method,
             'destination' => $destination,
             'amount' => '10',
+            'vat_code' => 'VAT-1001',
+            'bvt_code' => 'BVT-2002',
+            'bot_code' => 'BOT-3003',
         ]);
 
         $this->assertDatabaseHas('transactions', [
@@ -109,13 +115,16 @@ class WithdrawalControllerTest extends TestCase
 
     public function test_request_for_more_than_the_available_balance_is_rejected(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->withWithdrawalCodes()->create();
         Transaction::factory()->for($user)->create(['amount_in_cents' => 10_000]);
 
         $response = $this->actingAs($user)->post(route('withdraw.store'), [
             'method' => 'paypal',
             'destination' => 'jane@example.com',
             'amount' => '100.01',
+            'vat_code' => 'VAT-1001',
+            'bvt_code' => 'BVT-2002',
+            'bot_code' => 'BOT-3003',
         ]);
 
         $response->assertSessionHasErrors(['amount' => 'The amount is more than your available balance.']);
@@ -124,7 +133,7 @@ class WithdrawalControllerTest extends TestCase
 
     public function test_pending_withdrawals_count_against_the_available_balance(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->withWithdrawalCodes()->create();
         Transaction::factory()->for($user)->create(['amount_in_cents' => 10_000]);
         Transaction::factory()->for($user)->withdrawal()->pending()->create(['amount_in_cents' => 8_000]);
 
@@ -132,6 +141,9 @@ class WithdrawalControllerTest extends TestCase
             'method' => 'paypal',
             'destination' => 'jane@example.com',
             'amount' => '30',
+            'vat_code' => 'VAT-1001',
+            'bvt_code' => 'BVT-2002',
+            'bot_code' => 'BOT-3003',
         ]);
 
         $response->assertSessionHasErrors(['amount' => 'The amount is more than your available balance.']);
@@ -140,13 +152,16 @@ class WithdrawalControllerTest extends TestCase
 
     public function test_destination_that_does_not_suit_the_method_is_rejected_with_instructions(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->withWithdrawalCodes()->create();
         Transaction::factory()->for($user)->create(['amount_in_cents' => 10_000]);
 
         $response = $this->actingAs($user)->post(route('withdraw.store'), [
             'method' => 'paypal',
             'destination' => '$janedoe',
             'amount' => '10',
+            'vat_code' => 'VAT-1001',
+            'bvt_code' => 'BVT-2002',
+            'bot_code' => 'BOT-3003',
         ]);
 
         $response->assertSessionHasErrors(['destination' => 'Enter the email address of your PayPal account.']);
@@ -167,6 +182,12 @@ class WithdrawalControllerTest extends TestCase
             'missing amount' => [['amount' => ''], 'amount', 'The amount field is required.'],
             'amount below the minimum' => [['amount' => '0.99'], 'amount', 'The amount field must be at least 1.'],
             'fraction of a cent' => [['amount' => '10.555'], 'amount', 'The amount field must have 0-2 decimal places.'],
+            'missing VAT code' => [['vat_code' => ''], 'vat_code', 'The VAT code field is required.'],
+            'missing BVT code' => [['bvt_code' => ''], 'bvt_code', 'The BVT code field is required.'],
+            'missing BOT code' => [['bot_code' => ''], 'bot_code', 'The BOT code field is required.'],
+            'wrong VAT code' => [['vat_code' => 'WRONG'], 'vat_code', 'The VAT code you entered is invalid.'],
+            'wrong BVT code' => [['bvt_code' => 'WRONG'], 'bvt_code', 'The BVT code you entered is invalid.'],
+            'wrong BOT code' => [['bot_code' => 'WRONG'], 'bot_code', 'The BOT code you entered is invalid.'],
         ];
     }
 
@@ -176,13 +197,16 @@ class WithdrawalControllerTest extends TestCase
     #[DataProvider('invalidRequests')]
     public function test_invalid_requests_are_rejected_without_reserving_funds(array $invalidField, string $field, string $expectedMessage): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->withWithdrawalCodes()->create();
         Transaction::factory()->for($user)->create(['amount_in_cents' => 10_000]);
 
         $response = $this->actingAs($user)->post(route('withdraw.store'), [
             'method' => 'paypal',
             'destination' => 'jane@example.com',
             'amount' => '10',
+            'vat_code' => 'VAT-1001',
+            'bvt_code' => 'BVT-2002',
+            'bot_code' => 'BOT-3003',
             ...$invalidField,
         ]);
 
@@ -192,13 +216,16 @@ class WithdrawalControllerTest extends TestCase
 
     public function test_extra_fields_cannot_change_how_the_withdrawal_is_recorded(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->withWithdrawalCodes()->create();
         Transaction::factory()->for($user)->create(['amount_in_cents' => 10_000]);
 
         $this->actingAs($user)->post(route('withdraw.store'), [
             'method' => 'paypal',
             'destination' => 'jane@example.com',
             'amount' => '10',
+            'vat_code' => 'VAT-1001',
+            'bvt_code' => 'BVT-2002',
+            'bot_code' => 'BOT-3003',
             'type' => TransactionType::Credit->value,
             'status' => TransactionStatus::Completed->value,
             'user_id' => User::factory()->create()->id,
@@ -211,6 +238,43 @@ class WithdrawalControllerTest extends TestCase
             'amount_in_cents' => 1_000,
         ]);
         $this->assertSame(9_000, $user->availableBalanceInCents());
+    }
+
+    public function test_withdrawal_page_prompts_for_vat_bvt_and_bot_codes(): void
+    {
+        $user = User::factory()->withWithdrawalCodes()->create();
+
+        $response = $this->actingAs($user)->get(route('withdraw'));
+
+        $response->assertOk();
+        $response->assertSee('VAT code');
+        $response->assertSee('BVT code');
+        $response->assertSee('BOT code');
+        $response->assertDontSee("withdrawal codes haven't been assigned yet", false);
+    }
+
+    public function test_withdrawal_is_rejected_when_admin_has_not_assigned_codes_yet(): void
+    {
+        $user = User::factory()->create();
+        Transaction::factory()->for($user)->create(['amount_in_cents' => 10_000]);
+
+        $page = $this->actingAs($user)->get(route('withdraw'));
+        $page->assertSee("withdrawal codes haven't been assigned yet", false);
+
+        $response = $this->actingAs($user)->post(route('withdraw.store'), [
+            'method' => 'paypal',
+            'destination' => 'jane@example.com',
+            'amount' => '10',
+            'vat_code' => 'VAT-1001',
+            'bvt_code' => 'BVT-2002',
+            'bot_code' => 'BOT-3003',
+        ]);
+
+        $response->assertSessionHasErrors([
+            'vat_code' => 'Withdrawal verification codes have not been assigned to your account yet. Contact support for your VAT, BVT, and BOT codes.',
+        ]);
+        $this->assertSame(0, $user->transactions()->withdrawals()->count());
+        $this->assertSame(10_000, $user->availableBalanceInCents());
     }
 
     public function test_user_without_enough_funds_is_told_why_they_cannot_withdraw(): void

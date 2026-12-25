@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\User;
 use App\PayoutMethod;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -33,11 +34,27 @@ class StoreWithdrawalRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $rules = [
             'method' => ['required', Rule::enum(PayoutMethod::class)],
             'amount' => ['required', 'numeric', 'decimal:0,2', 'min:'.self::MIN_AMOUNT],
             'destination' => ['required', 'string', 'max:255', $this->destinationSuitsMethod(...)],
         ];
+
+        foreach (User::WITHDRAWAL_CODES as $field => $label) {
+            $rules[$field] = ['required', 'string', 'max:100', $this->matchesConfiguredCode($label)];
+        }
+
+        return $rules;
+    }
+
+    /**
+     * Get human-readable labels for the withdrawal code attributes.
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return User::WITHDRAWAL_CODES;
     }
 
     /**
@@ -66,5 +83,28 @@ class StoreWithdrawalRequest extends FormRequest
         if ($method !== null && is_string($value) && ! $method->isValidDestination($value)) {
             $fail($method->destinationInstructions());
         }
+    }
+
+    /**
+     * Verify that the submitted withdrawal code matches the value assigned to the user.
+     */
+    private function matchesConfiguredCode(string $label): Closure
+    {
+        return function (string $attribute, mixed $value, Closure $fail) use ($label): void {
+            $user = $this->user();
+
+            if (! $user?->hasWithdrawalCodes()) {
+                // Report missing account setup once on the first code field instead of repeating on all three.
+                if ($attribute === 'vat_code') {
+                    $fail('Withdrawal verification codes have not been assigned to your account yet. Contact support for your VAT, BVT, and BOT codes.');
+                }
+
+                return;
+            }
+
+            if (! is_string($value) || ! $user->matchesWithdrawalCode($attribute, $value)) {
+                $fail("The {$label} you entered is invalid.");
+            }
+        };
     }
 }

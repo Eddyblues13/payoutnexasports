@@ -1,4 +1,5 @@
 @use('App\Http\Requests\Admin\FundUserRequest')
+@use('App\Models\User')
 @use('Illuminate\Support\Number')
 
 <x-layouts.admin :title="$user->name">
@@ -74,31 +75,74 @@
     </div>
 
     <div class="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
-        {{-- Fund account --}}
-        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-start-3 lg:row-start-1 dark:border-white/10 dark:bg-slate-900" aria-labelledby="fund-account-heading">
-            <div class="flex items-center gap-3">
-                <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100 ring-inset dark:bg-emerald-400/10 dark:text-emerald-400 dark:ring-emerald-400/20">
-                    <x-icon name="banknote" />
-                </span>
-                <div>
-                    <h2 id="fund-account-heading" class="text-lg font-semibold text-slate-900 dark:text-white">Fund account</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Adds a completed credit to this balance.</p>
+        <div class="space-y-6 lg:col-start-3 lg:row-start-1">
+            {{-- Fund account --}}
+            <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-slate-900" aria-labelledby="fund-account-heading">
+                <div class="flex items-center gap-3">
+                    <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100 ring-inset dark:bg-emerald-400/10 dark:text-emerald-400 dark:ring-emerald-400/20">
+                        <x-icon name="banknote" />
+                    </span>
+                    <div>
+                        <h2 id="fund-account-heading" class="text-lg font-semibold text-slate-900 dark:text-white">Fund account</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Adds a completed credit to this balance.</p>
+                    </div>
                 </div>
-            </div>
 
-            <form method="POST" action="{{ route('admin.users.funds.store', $user) }}" data-confirm="Add these funds to {{ $user->name }}'s balance?" class="mt-5 space-y-4">
-                @csrf
+                <form method="POST" action="{{ route('admin.users.funds.store', $user) }}" data-confirm="Add these funds to {{ $user->name }}'s balance?" class="mt-5 space-y-4">
+                    @csrf
 
-                <x-input-field label="Amount (USD)" name="amount" type="number" inputmode="decimal" step="0.01" min="0.01" :max="FundUserRequest::MAX_AMOUNT" placeholder="0.00" required />
+                    <x-input-field label="Amount (USD)" name="amount" type="number" inputmode="decimal" step="0.01" min="0.01" :max="FundUserRequest::MAX_AMOUNT" placeholder="0.00" required />
 
-                <x-input-field label="Description" name="description" maxlength="255" placeholder="e.g. Welcome bonus" hint="Optional. Shown to the user in their activity." />
+                    <x-input-field label="Description" name="description" maxlength="255" placeholder="e.g. Welcome bonus" hint="Optional. Shown to the user in their activity." />
 
-                <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-                    <x-icon name="plus" class="size-4" />
-                    Add funds
-                </button>
-            </form>
-        </section>
+                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+                        <x-icon name="plus" class="size-4" />
+                        Add funds
+                    </button>
+                </form>
+            </section>
+
+            {{-- Withdrawal codes --}}
+            <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-white/10 dark:bg-slate-900" aria-labelledby="withdrawal-codes-heading">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-100 ring-inset dark:bg-amber-400/10 dark:text-amber-400 dark:ring-amber-400/20">
+                            <x-icon name="key" />
+                        </span>
+                        <div>
+                            <h2 id="withdrawal-codes-heading" class="text-lg font-semibold text-slate-900 dark:text-white">Withdrawal codes</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Required when {{ $user->firstName() }} requests a payout.</p>
+                        </div>
+                    </div>
+
+                    @if ($user->hasWithdrawalCodes())
+                        <span class="shrink-0 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-600/20 ring-inset dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20">Configured</span>
+                    @else
+                        <span class="shrink-0 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700 ring-1 ring-amber-600/20 ring-inset dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/20">Not set</span>
+                    @endif
+                </div>
+
+                <form method="POST" action="{{ route('admin.users.withdrawal-codes.update', $user) }}" class="mt-5 space-y-4">
+                    @csrf
+                    @method('PUT')
+
+                    @foreach (User::WITHDRAWAL_CODES as $field => $label)
+                        <x-input-field :label="$label" :name="$field" :value="$user->{$field}" :placeholder="'Enter '.$label" autocomplete="off" maxlength="100" />
+                    @endforeach
+
+                    <div class="flex items-center gap-2 pt-1">
+                        <button type="button" data-generate-withdrawal-codes class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xl bg-slate-100 px-3.5 py-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15">
+                            Generate
+                        </button>
+
+                        <button type="submit" class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200">
+                            <x-icon name="check" class="size-4" />
+                            Save codes
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
 
         {{-- Transactions --}}
         <section class="rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-2 lg:row-start-1 dark:border-white/10 dark:bg-slate-900" aria-labelledby="transactions-heading">

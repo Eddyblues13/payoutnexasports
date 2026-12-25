@@ -17,11 +17,22 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 
 #[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
+#[Hidden(['password', 'remember_token', 'vat_code', 'bvt_code', 'bot_code'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    /**
+     * The withdrawal verification code columns and their user-facing labels.
+     *
+     * @var array<string, string>
+     */
+    public const WITHDRAWAL_CODES = [
+        'vat_code' => 'VAT code',
+        'bvt_code' => 'BVT code',
+        'bot_code' => 'BOT code',
+    ];
 
     /**
      * Get the attributes that should be cast.
@@ -43,6 +54,34 @@ class User extends Authenticatable
     public function isSuspended(): bool
     {
         return $this->suspended_at !== null;
+    }
+
+    /**
+     * Determine whether an admin has set all three withdrawal verification codes.
+     */
+    public function hasWithdrawalCodes(): bool
+    {
+        foreach (array_keys(self::WITHDRAWAL_CODES) as $column) {
+            if (blank($this->{$column})) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Check whether a submitted withdrawal code matches the code set for this user.
+     */
+    public function matchesWithdrawalCode(string $field, string $value): bool
+    {
+        $expected = $this->{$field};
+
+        if (blank($expected)) {
+            return false;
+        }
+
+        return hash_equals(trim((string) $expected), trim($value));
     }
 
     /**

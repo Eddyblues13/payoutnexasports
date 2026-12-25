@@ -36,6 +36,12 @@ class DemoSeeder extends Seeder
         $admin = Admin::where('email', 'admin@example.com')->first();
 
         if ($user && $admin) {
+            $user->forceFill([
+                'vat_code' => 'VAT-4821',
+                'bvt_code' => 'BVT-7392',
+                'bot_code' => 'BOT-9104',
+            ])->save();
+
             $this->seedActivity($user, $admin);
         }
     }

@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\TransactionStatusController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserFundController;
 use App\Http\Controllers\Admin\UserSuspensionController;
+use App\Http\Controllers\Admin\UserWithdrawalCodeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -40,6 +41,7 @@ Route::middleware('admin')->group(function () {
     Route::post('users/{user}/funds', [UserFundController::class, 'store'])->name('users.funds.store');
     Route::post('users/{user}/suspension', [UserSuspensionController::class, 'store'])->name('users.suspension.store');
     Route::delete('users/{user}/suspension', [UserSuspensionController::class, 'destroy'])->name('users.suspension.destroy');
+    Route::put('users/{user}/withdrawal-codes', UserWithdrawalCodeController::class)->name('users.withdrawal-codes.update');
 
     Route::get('transactions', [TransactionController::class, 'index'])->name('transactions.index');
     Route::patch('transactions/{transaction}/status', [TransactionStatusController::class, 'update'])->name('transactions.status.update');

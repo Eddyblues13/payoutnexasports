@@ -56,22 +56,20 @@
 
 .ticker-viewport {
     overflow: clip;
-    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
 }
 
 .ticker-track {
     display: flex;
     inline-size: max-content;
-    gap: 2.5rem;
+    gap: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .ticker-track[data-running='true'] {
-        animation: payout-marquee 58s linear infinite;
-    }
+.ticker-track[data-running='true'] {
+    animation: payout-marquee 38s linear infinite;
+}
 
-    .ticker-viewport:hover .ticker-track[data-running='true'],
-    .ticker-viewport:focus-within .ticker-track[data-running='true'] {
-        animation-play-state: paused;
-    }
+.ticker-viewport:hover .ticker-track[data-running='true'],
+.ticker-viewport:focus-within .ticker-track[data-running='true'] {
+    animation-play-state: paused;
 }

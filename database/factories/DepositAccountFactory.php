@@ -20,7 +20,7 @@ class DepositAccountFactory extends Factory
     {
         return [
             'method' => PayoutMethod::CashApp,
-            'account_details' => '$arvovault',
+            'account_details' => '$payoutnexasports',
             'instructions' => 'Add your account email in the payment note.',
             'is_active' => true,
         ];

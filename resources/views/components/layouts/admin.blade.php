@@ -31,7 +31,7 @@
         <meta name="color-scheme" content="light dark">
         <meta name="robots" content="noindex, nofollow">
 
-        <title>{{ $title }} · Admin · {{ config('app.name', 'Laravel') }}</title>
+        <title>{{ $title }} · Admin · {{ config('app.name', 'PayoutNexaSports') }}</title>
 
         @fonts
 

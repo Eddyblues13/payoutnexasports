@@ -8,7 +8,7 @@
         <meta name="color-scheme" content="light dark">
         <meta name="robots" content="noindex, nofollow">
 
-        <title>{{ $title }} · Admin · {{ config('app.name', 'Laravel') }}</title>
+        <title>{{ $title }} · Admin · {{ config('app.name', 'PayoutNexaSports') }}</title>
 
         @fonts
 
@@ -32,7 +32,7 @@
                 </main>
 
                 <footer class="mt-8 text-center text-xs text-slate-500 dark:text-slate-400">
-                    &copy; {{ date('Y') }} {{ config('app.name', 'Laravel') }}. All rights reserved.
+                    &copy; {{ date('Y') }} {{ config('app.name', 'PayoutNexaSports') }}. All rights reserved.
                 </footer>
             </div>
         </div>

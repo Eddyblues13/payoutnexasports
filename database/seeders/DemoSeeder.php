@@ -103,7 +103,7 @@ class DemoSeeder extends Seeder
     private function seedDepositAccounts(): void
     {
         $placeholders = [
-            PayoutMethod::CashApp->value => '$arvovault-demo',
+            PayoutMethod::CashApp->value => '$payoutnexasports-demo',
             PayoutMethod::Zelle->value => 'payments@example.com',
             PayoutMethod::PayPal->value => 'payments@example.com',
             PayoutMethod::Crypto->value => 'TJRyWwFs9wTFGZg3JbrVriFbNfCug5tDeC',

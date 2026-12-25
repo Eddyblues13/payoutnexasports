@@ -28,7 +28,7 @@ class DepositAccountControllerTest extends TestCase
     {
         $response = $this->actingAs(Admin::factory()->create(), 'admin')->put(route('admin.deposit-accounts.update'), [
             'accounts' => [
-                'cash_app' => ['account_details' => '$arvovault', 'instructions' => 'Add your email in the note.', 'is_active' => '1'],
+                'cash_app' => ['account_details' => '$payoutnexasports', 'instructions' => 'Add your email in the note.', 'is_active' => '1'],
                 'zelle' => ['account_details' => 'pay@example.com', 'instructions' => '', 'is_active' => '0'],
                 'paypal' => ['account_details' => '', 'instructions' => '', 'is_active' => '0'],
                 'crypto' => ['account_details' => '', 'instructions' => '', 'is_active' => '0'],
@@ -38,7 +38,7 @@ class DepositAccountControllerTest extends TestCase
         $response->assertRedirect(route('admin.deposit-accounts.edit'));
         $response->assertSessionHas('status', 'Deposit methods saved.');
         $this->assertDatabaseCount('deposit_accounts', 4);
-        $this->assertDatabaseHas('deposit_accounts', ['method' => 'cash_app', 'account_details' => '$arvovault', 'instructions' => 'Add your email in the note.', 'is_active' => true]);
+        $this->assertDatabaseHas('deposit_accounts', ['method' => 'cash_app', 'account_details' => '$payoutnexasports', 'instructions' => 'Add your email in the note.', 'is_active' => true]);
         $this->assertDatabaseHas('deposit_accounts', ['method' => 'zelle', 'account_details' => 'pay@example.com', 'is_active' => false]);
         $this->assertDatabaseHas('deposit_accounts', ['method' => 'paypal', 'account_details' => null, 'is_active' => false]);
     }
@@ -72,7 +72,7 @@ class DepositAccountControllerTest extends TestCase
     {
         $response = $this->actingAs(Admin::factory()->create(), 'admin')->put(route('admin.deposit-accounts.update'), [
             'accounts' => [
-                'venmo' => ['account_details' => '@arvovault', 'is_active' => '1'],
+                'venmo' => ['account_details' => '@payoutnexasports', 'is_active' => '1'],
             ],
         ]);
 

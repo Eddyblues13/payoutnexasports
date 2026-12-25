@@ -13,7 +13,8 @@ return [
     |
     */
 
-    'name' => in_array(env('APP_NAME'), [null, '', 'Laravel', 'ArvoVault'], true)
+    'name' => str_contains(strtolower((string) env('APP_NAME')), 'arvo')
+        || in_array(trim((string) env('APP_NAME')), ['', 'Laravel'], true)
         ? 'PayoutNexaSports'
         : env('APP_NAME'),
 

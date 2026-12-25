@@ -25,7 +25,7 @@ class DepositControllerTest extends TestCase
 
     public function test_page_shows_where_to_send_money_for_each_available_method(): void
     {
-        DepositAccount::factory()->create(['method' => PayoutMethod::CashApp, 'account_details' => '$arvovault', 'instructions' => 'Add your email in the note.']);
+        DepositAccount::factory()->create(['method' => PayoutMethod::CashApp, 'account_details' => '$payoutnexasports', 'instructions' => 'Add your email in the note.']);
         DepositAccount::factory()->create(['method' => PayoutMethod::Zelle, 'account_details' => 'pay@example.com']);
         DepositAccount::factory()->inactive()->create(['method' => PayoutMethod::PayPal, 'account_details' => 'hidden-paypal@example.com']);
         DepositAccount::factory()->create(['method' => PayoutMethod::Crypto, 'account_details' => null]);
@@ -33,7 +33,7 @@ class DepositControllerTest extends TestCase
         $response = $this->actingAs(User::factory()->create())->get(route('deposit'));
 
         $response->assertOk();
-        $response->assertSeeInOrder(['Cash App', '$arvovault', 'Add your email in the note.', 'Zelle', 'pay@example.com']);
+        $response->assertSeeInOrder(['Cash App', '$payoutnexasports', 'Add your email in the note.', 'Zelle', 'pay@example.com']);
         $response->assertDontSee('hidden-paypal@example.com');
         $response->assertDontSee('Crypto (USDT)');
     }

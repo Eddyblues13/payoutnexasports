@@ -568,6 +568,26 @@
                     </div>
                 </div>
             </section>
+            {{-- Supported sportsbook & fantasy platforms --}}
+            <section class="px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8" aria-labelledby="platforms-heading">
+                <div class="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-slate-200/80 bg-[#1c1d21] p-6 text-center shadow-xl shadow-slate-900/10 sm:p-10 dark:border-white/10">
+                    <p class="text-xs font-semibold tracking-wider text-emerald-400 uppercase">Supported platforms</p>
+                    <h2 id="platforms-heading" class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Supported sports &amp; fantasy payout partners</h2>
+                    <p class="mx-auto mt-2 max-w-2xl text-sm text-slate-400">Receive and withdraw payouts smoothly across leading sportsbooks and daily fantasy platforms.</p>
+
+                    <div class="mx-auto mt-8 max-w-3xl overflow-hidden rounded-2xl bg-[#1c1d21]">
+                        <img
+                            src="{{ asset('images/supported-platforms.jpg') }}"
+                            alt="Supported sports and fantasy platforms including PrizePicks, FanDuel, Chalkboard, Betway, bet365, and Underdog Fantasy"
+                            loading="lazy"
+                            decoding="async"
+                            width="1024"
+                            height="626"
+                            class="block h-auto w-full object-contain"
+                        >
+                    </div>
+                </div>
+            </section>
         </main>
 
         {{-- Footer --}}
@@ -577,9 +597,9 @@
                     <span class="flex size-7 items-center justify-center rounded-lg bg-linear-to-br from-blue-500 to-indigo-600 text-white">
                         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
                     </span>
-                    {{ config('app.name', 'Laravel') }}
+                    {{ config('app.name', 'PayoutNexaSports') }}
                 </a>
-                <p>&copy; {{ date('Y') }} {{ config('app.name', 'Laravel') }}. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} {{ config('app.name', 'PayoutNexaSports') }}. All rights reserved.</p>
             </div>
         </footer>
 

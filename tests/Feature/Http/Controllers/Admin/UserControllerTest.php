@@ -3,10 +3,14 @@
 namespace Tests\Feature\Http\Controllers\Admin;
 
 use App\Models\Admin;
+use App\Models\Booking;
+use App\Models\SupportMessage;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Notifications\AccountFunded;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -353,5 +357,67 @@ class UserControllerTest extends TestCase
         $this->assertSame('VAT-1111', $user->vat_code);
         $this->assertSame('BVT-2222', $user->bvt_code);
         $this->assertSame('BOT-3333', $user->bot_code);
+    }
+
+    public function test_admin_can_delete_a_user_and_all_of_their_records(): void
+    {
+        $user = User::factory()->create(['name' => 'Jane Doe', 'email' => 'jane@example.com']);
+        $otherUser = User::factory()->create(['email' => 'keep@example.com']);
+        $admin = Admin::factory()->create();
+
+        $transaction = Transaction::factory()->for($user)->create();
+        Transaction::factory()->for($otherUser)->create();
+        Booking::factory()->for($user)->create();
+        Booking::factory()->for($otherUser)->create();
+        SupportMessage::factory()->for($user)->create();
+        SupportMessage::factory()->for($otherUser)->create();
+
+        $user->notify(new AccountFunded($transaction));
+
+        DB::table('sessions')->insert([
+            'id' => 'user-session-1',
+            'user_id' => $user->id,
+            'ip_address' => '127.0.0.1',
+            'user_agent' => 'TestAgent',
+            'payload' => 'payload',
+            'last_activity' => time(),
+        ]);
+
+        DB::table('password_reset_tokens')->insert([
+            'email' => 'jane@example.com',
+            'token' => 'reset-token',
+            'created_at' => now(),
+        ]);
+
+        $showResponse = $this->actingAs($admin, 'admin')->get(route('admin.users.show', $user));
+        $showResponse->assertSee('Delete user');
+
+        $response = $this->actingAs($admin, 'admin')->delete(route('admin.users.destroy', $user));
+
+        $response->assertRedirect(route('admin.users.index'));
+        $response->assertSessionHas('status', "Jane Doe's account has been deleted.");
+        $this->assertDatabaseMissing('users', ['id' => $user->id]);
+        $this->assertDatabaseMissing('transactions', ['user_id' => $user->id]);
+        $this->assertDatabaseMissing('bookings', ['user_id' => $user->id]);
+        $this->assertDatabaseMissing('support_messages', ['user_id' => $user->id]);
+        $this->assertDatabaseMissing('notifications', ['notifiable_type' => User::class, 'notifiable_id' => $user->id]);
+        $this->assertDatabaseMissing('sessions', ['user_id' => $user->id]);
+        $this->assertDatabaseMissing('password_reset_tokens', ['email' => 'jane@example.com']);
+
+        $this->assertDatabaseHas('users', ['id' => $otherUser->id]);
+        $this->assertSame(1, $otherUser->transactions()->count());
+        $this->assertSame(1, $otherUser->bookings()->count());
+        $this->assertSame(1, $otherUser->supportMessages()->count());
+    }
+
+    public function test_non_admin_cannot_delete_a_user(): void
+    {
+        $user = User::factory()->create();
+        $otherUser = User::factory()->create();
+
+        $this->delete(route('admin.users.destroy', $user))->assertRedirect(route('admin.login'));
+        $this->actingAs($otherUser)->delete(route('admin.users.destroy', $user))->assertRedirect(route('admin.login'));
+
+        $this->assertDatabaseHas('users', ['id' => $user->id]);
     }
 }

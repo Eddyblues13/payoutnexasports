@@ -37,7 +37,7 @@ Route::middleware('admin.guest')->group(function () {
 Route::middleware('admin')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
 
-    Route::resource('users', UserController::class)->only(['index', 'show', 'edit', 'update']);
+    Route::resource('users', UserController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
     Route::post('users/{user}/funds', [UserFundController::class, 'store'])->name('users.funds.store');
     Route::post('users/{user}/suspension', [UserSuspensionController::class, 'store'])->name('users.suspension.store');
     Route::delete('users/{user}/suspension', [UserSuspensionController::class, 'destroy'])->name('users.suspension.destroy');

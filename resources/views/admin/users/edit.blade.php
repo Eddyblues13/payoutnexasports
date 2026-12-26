@@ -64,4 +64,22 @@
             </button>
         </div>
     </form>
+
+    <section class="mt-8 max-w-3xl rounded-2xl border border-red-200/80 bg-white p-5 shadow-sm sm:p-6 dark:border-red-400/20 dark:bg-slate-900" aria-labelledby="danger-zone-heading">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h2 id="danger-zone-heading" class="text-base font-semibold text-red-700 dark:text-red-400">Delete user</h2>
+                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Permanently delete {{ $user->name }} and all of their transactions, bookings, and support messages.</p>
+            </div>
+
+            <form method="POST" action="{{ route('admin.users.destroy', $user) }}" data-confirm="Permanently delete {{ $user->name }}? All transactions, bookings, and support messages for this user will be removed and cannot be undone." class="shrink-0">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:w-auto">
+                    <x-icon name="trash" class="size-4" />
+                    Delete user
+                </button>
+            </form>
+        </div>
+    </section>
 </x-layouts.admin>

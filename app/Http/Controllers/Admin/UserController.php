@@ -8,6 +8,8 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class UserController extends Controller
@@ -81,5 +83,35 @@ class UserController extends Controller
         $user->save();
 
         return redirect()->route('admin.users.show', $user)->with('status', 'User details updated.');
+    }
+
+    /**
+     * Permanently delete a user and all of their wallet and account records.
+     */
+    public function destroy(User $user): RedirectResponse
+    {
+        $name = $user->name;
+
+        DB::transaction(function () use ($user): void {
+            // Delete transactions before the user because transactions.user_id does not cascade on delete.
+            $user->transactions()->delete();
+            $user->bookings()->delete();
+            $user->supportMessages()->delete();
+            $user->notifications()->delete();
+
+            if (Schema::hasTable('sessions')) {
+                DB::table('sessions')->where('user_id', $user->id)->delete();
+            }
+
+            if (Schema::hasTable('password_reset_tokens')) {
+                DB::table('password_reset_tokens')->where('email', $user->email)->delete();
+            }
+
+            $user->delete();
+        });
+
+        return redirect()
+            ->route('admin.users.index')
+            ->with('status', "{$name}'s account has been deleted.");
     }
 }
